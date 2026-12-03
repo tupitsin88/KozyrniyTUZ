@@ -168,15 +168,30 @@ func TestPostgresMaterialsAndArchiveLifecycle(t *testing.T) {
 	if material.ID == "" || material.ClubID != clubA || material.Content != content || material.CreatedAt.IsZero() || material.UpdatedAt.Before(material.CreatedAt) {
 		t.Fatalf("new material has unexpected fields: %#v", material)
 	}
-	if response := createMaterial(adminA, clubB, "wrong club"); response.Code != http.StatusForbidden {
-		t.Fatalf("other-club material creation status = %d, want %d", response.Code, http.StatusForbidden)
+	t.Logf("T-07 create own-club administrator: HTTP %d", created.Code)
+	for _, tc := range []struct {
+		role    string
+		session applicationTestSession
+		clubID  string
+	}{
+		{"other-club administrator", adminA, clubB},
+		{"nonmember", outsider, clubA},
+		{"SuperUser", root, clubA},
+	} {
+		response := createMaterial(tc.session, tc.clubID, "unauthorized")
+		if response.Code != http.StatusForbidden {
+			t.Fatalf("%s create status = %d, want 403", tc.role, response.Code)
+		}
+		t.Logf("T-07 create %s: HTTP %d", tc.role, response.Code)
 	}
-	if response := createMaterial(outsider, clubA, "unauthorized"); response.Code != http.StatusForbidden {
-		t.Fatalf("ordinary user's material creation status = %d, want %d", response.Code, http.StatusForbidden)
+	var materialCount int
+	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM materials").Scan(&materialCount); err != nil {
+		t.Fatal(err)
 	}
-	if response := createMaterial(root, clubA, "SuperUser has no content access"); response.Code != http.StatusForbidden {
-		t.Fatalf("SuperUser material creation status = %d, want %d", response.Code, http.StatusForbidden)
+	if materialCount != 1 {
+		t.Fatalf("found %d materials after denied creates, want only the authorized material", materialCount)
 	}
+	t.Logf("T-07 after denied creates: %d material in the database", materialCount)
 	spoofedMaterial := fmt.Sprintf(`{"content":"spoof","club_id":%q,"id":%q}`, clubB, material.ID)
 	if response := createMaterialBody(handler, service, adminA, clubA, spoofedMaterial, settings.TrustedOrigin, adminA.csrf); response.Code != http.StatusBadRequest {
 		t.Fatalf("material protected field injection status = %d", response.Code)
@@ -191,11 +206,23 @@ func TestPostgresMaterialsAndArchiveLifecycle(t *testing.T) {
 		"/api/materials/"+material.ID, "", "", ""); response.Code != http.StatusUnauthorized {
 		t.Fatalf("anonymous material read status = %d", response.Code)
 	}
-	if response := readMaterial(outsider, material.ID); response.Code != http.StatusNotFound {
-		t.Fatalf("nonmember direct material read status = %d, want %d", response.Code, http.StatusNotFound)
-	}
-	if response := readMaterial(root, material.ID); response.Code != http.StatusNotFound {
-		t.Fatalf("SuperUser direct material read status = %d, want %d", response.Code, http.StatusNotFound)
+	for _, tc := range []struct {
+		role    string
+		session applicationTestSession
+	}{
+		{"nonmember", outsider},
+		{"other-club administrator", adminB},
+		{"SuperUser", root},
+	} {
+		response := readMaterial(tc.session, material.ID)
+		var body map[string]string
+		if err := json.Unmarshal(response.Body.Bytes(), &body); err != nil {
+			t.Fatal(err)
+		}
+		if response.Code != http.StatusNotFound || len(body) != 1 || body["error"] != "not found" {
+			t.Fatalf("%s read: expected 404 with only the generic error, got %d %s", tc.role, response.Code, response.Body.String())
+		}
+		t.Logf("T-01 read %s: HTTP %d, only the generic error", tc.role, response.Code)
 	}
 	if response := readMaterial(member, material.ID); response.Code != http.StatusOK {
 		t.Fatalf("authorized direct material read status = %d; body=%s", response.Code, response.Body.String())
@@ -207,6 +234,7 @@ func TestPostgresMaterialsAndArchiveLifecycle(t *testing.T) {
 		if read.ID != material.ID || read.ClubID != clubA || read.Content != content {
 			t.Fatalf("direct material response does not match saved object: %#v", read)
 		}
+		t.Logf("T-01 read member: HTTP %d, returned the stored material", response.Code)
 	}
 	if response := applicationAPIRequest(handler, service, &member, http.MethodGet,
 		"/api/clubs/"+clubA+"/materials", "", "", ""); response.Code != http.StatusOK {
@@ -273,14 +301,28 @@ func TestPostgresMaterialsAndArchiveLifecycle(t *testing.T) {
 			t.Fatalf("empty club returned materials: %#v", list)
 		}
 	}
-	if response := updateMaterial(adminB, material.ID, `{"content":"wrong club update"}`); response.Code != http.StatusNotFound {
-		t.Fatalf("other-club material update status = %d", response.Code)
-	}
-	if response := updateMaterial(member, material.ID, `{"content":"member update"}`); response.Code != http.StatusNotFound {
-		t.Fatalf("member material update status = %d", response.Code)
-	}
-	if response := updateMaterial(root, material.ID, `{"content":"SuperUser update"}`); response.Code != http.StatusNotFound {
-		t.Fatalf("SuperUser material update status = %d", response.Code)
+	for _, tc := range []struct {
+		role    string
+		session applicationTestSession
+	}{
+		{"other-club administrator", adminB},
+		{"member", member},
+		{"SuperUser", root},
+	} {
+		response := updateMaterial(tc.session, material.ID, `{"content":"unauthorized update"}`)
+		if response.Code != http.StatusNotFound {
+			t.Fatalf("%s update status = %d, want 404", tc.role, response.Code)
+		}
+		var unchanged bool
+		if err := db.QueryRowContext(ctx, `
+			SELECT EXISTS (SELECT FROM materials WHERE id = $1 AND club_id = $2 AND content = $3 AND updated_at = $4)`,
+			material.ID, clubA, content, material.UpdatedAt).Scan(&unchanged); err != nil {
+			t.Fatal(err)
+		}
+		if !unchanged {
+			t.Fatalf("%s denied update changed the stored material", tc.role)
+		}
+		t.Logf("T-07 update %s: HTTP %d, stored material unchanged", tc.role, response.Code)
 	}
 	if response := updateMaterial(adminA, material.ID,
 		fmt.Sprintf(`{"content":"changed","club_id":%q}`, clubB)); response.Code != http.StatusBadRequest {
@@ -312,6 +354,7 @@ func TestPostgresMaterialsAndArchiveLifecycle(t *testing.T) {
 	if persistedContent != "updated plain text" {
 		t.Fatalf("rejected updates changed saved content to %q", persistedContent)
 	}
+	t.Logf("T-07 update own-club administrator: HTTP %d, new content persisted", updated.Code)
 	applicationBody, err := json.Marshal(applicationInput{ClubID: clubA, Text: "application retained after archive"})
 	if err != nil {
 		t.Fatal(err)
