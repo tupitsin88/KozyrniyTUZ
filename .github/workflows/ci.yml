@@ -97,7 +97,7 @@ jobs:
 
   stand:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -136,7 +136,20 @@ jobs:
               AND EXISTS (SELECT FROM pg_roles WHERE rolname = 'club_app' AND NOT rolsuper)")
           test "$db_ready" = t
           echo "migrations_applied_with_non_superuser=true" >> Evidence/run-info.txt
-          docker image inspect kozyrniytuz:local --format '{{.Id}} {{.Os}}/{{.Architecture}}' > Evidence/image.txt
+
+      - name: Install Trivy
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fLsS --retry 3 --max-time 180 https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz -o trivy.tar.gz
+          echo 'c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  trivy.tar.gz' | sha256sum -c -
+          mkdir trivy-bin
+          tar -xzf trivy.tar.gz -C trivy-bin trivy
+          echo "$RUNNER_TEMP/trivy-bin" >> "$GITHUB_PATH"
+
+      - name: Scan running application image and generate CycloneDX SBOM
+        run: |
+          container=$(docker compose --env-file "$RUNNER_TEMP/compose.env" ps -q app)
+          bash scripts/scan-image.sh "$container" Evidence
 
       - name: Stop isolated stand
         if: always()
