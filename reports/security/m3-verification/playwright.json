@@ -1,0 +1,21 @@
+{
+  "checked_source_commit": "1eed6dab4053ec3aa3e41d326aafb984d3f93513",
+  "environment": {
+    "platform": "windows/amd64",
+    "stand": "local Go binary with PostgreSQL 18.1",
+    "browser": "Chromium"
+  },
+  "healthz": "ok",
+  "started_at": "2026-12-06T15:04:35.391Z",
+  "stats": {
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "spec": {
+    "file": "club-flow.spec.mjs",
+    "title": "registration, club request, materials, pagination and safe text rendering",
+    "passed": true
+  }
+}
