@@ -1,0 +1,14 @@
+checked_commit=b9c98284e5da7b1c2df1676d7e42d9de5425593a
+scanned_at=2026-12-06T16:09:02Z
+run_id=local
+run_attempt=local
+go version go1.26.11 windows/amd64
+node=v24.15.0 npm=11.12.1
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 govulncheck -json ./cmd/server
+npm audit --package-lock-only --include=dev --json
+e38001d844245ee253945bdcf33b758347b585dee78d1cd13be9b829d2c00eef *go.mod
+34f8cf882e60317f7c30aacd20b58c1c56b2b15382d11744b17d3288e35f0f7e *go.sum
+1c7ebfbfdc077a27cb2ebd6313d0428351f2db4dc390435fa70f74719d9f80eb *package.json
+42fc5b28fb4195ed0259c6a378164464a26420a2015743c983e115163e1b1e2a *package-lock.json
+govulncheck_exit=0
+npm_audit_exit=0
