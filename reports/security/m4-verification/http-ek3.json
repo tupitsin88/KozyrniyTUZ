@@ -1,0 +1,321 @@
+{
+  "source_commit": "84e35528576f8a635f2f565640daeafb72dcab39",
+  "image_id": "sha256:df7abe16d90acf9c31b0c4298bb71f42dc2b44fdaab3d689b7a3bcc7d98fb5ae",
+  "postgres": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "script_sha256": "494f14e947f09cfbda58546f42fbfb6470261bbe049a99477f0b3dab23cb9359",
+  "origin": "http://127.0.0.1:18082",
+  "checked_at": "2026-12-10T13:59:14.582Z",
+  "public_responses": [
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "content_security_policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "content_type_options": "nosniff",
+      "referrer_policy": "no-referrer"
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/healthz",
+      "status": 200
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/clubs",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/applications",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    }
+  ],
+  "authenticated_responses": [
+    {
+      "actor": "club A administrator",
+      "method": "POST",
+      "route": "/api/register",
+      "status": 201,
+      "cookie_attributes": [
+        "HttpOnly",
+        "SameSite=Lax"
+      ]
+    },
+    {
+      "actor": "club B administrator",
+      "method": "POST",
+      "route": "/api/register",
+      "status": 201,
+      "cookie_attributes": [
+        "HttpOnly",
+        "SameSite=Lax"
+      ]
+    },
+    {
+      "actor": "applicant",
+      "method": "POST",
+      "route": "/api/register",
+      "status": 201,
+      "cookie_attributes": [
+        "HttpOnly",
+        "SameSite=Lax"
+      ]
+    },
+    {
+      "actor": "SuperUser",
+      "method": "POST",
+      "route": "/api/login",
+      "status": 200,
+      "cookie_attributes": [
+        "HttpOnly",
+        "SameSite=Lax"
+      ]
+    },
+    {
+      "actor": "club A administrator",
+      "method": "POST",
+      "route": "/api/clubs",
+      "status": 201
+    },
+    {
+      "actor": "club B administrator",
+      "method": "POST",
+      "route": "/api/clubs",
+      "status": 201
+    },
+    {
+      "actor": "club A administrator",
+      "method": "GET",
+      "route": "/api/profile",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club B administrator",
+      "method": "GET",
+      "route": "/api/profile",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "SuperUser",
+      "method": "GET",
+      "route": "/api/profile",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "applicant",
+      "method": "GET",
+      "route": "/api/profile",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "applicant",
+      "method": "POST",
+      "route": "/api/applications",
+      "status": 201
+    },
+    {
+      "actor": "applicant",
+      "method": "GET",
+      "route": "/api/applications/{id}",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club A administrator",
+      "method": "GET",
+      "route": "/api/applications/{id}",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club B administrator",
+      "method": "GET",
+      "route": "/api/applications/{id}",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "SuperUser",
+      "method": "GET",
+      "route": "/api/applications/{id}",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club B administrator",
+      "method": "GET",
+      "route": "/api/clubs/{id}/members",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club B administrator",
+      "method": "PUT",
+      "route": "/api/clubs/{id}/members/{id}",
+      "status": 403
+    },
+    {
+      "actor": "club A administrator",
+      "method": "GET",
+      "route": "/api/clubs/{id}/members",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club A administrator",
+      "method": "PUT",
+      "route": "/api/clubs/{id}/members/{id}",
+      "status": 204
+    },
+    {
+      "actor": "club B administrator",
+      "method": "PUT",
+      "route": "/api/clubs/{id}/members/{id}",
+      "status": 204
+    },
+    {
+      "actor": "club A administrator",
+      "method": "GET",
+      "route": "/api/clubs/{id}/members",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club A administrator",
+      "method": "DELETE",
+      "route": "/api/clubs/{id}/members/{id}",
+      "status": 204
+    },
+    {
+      "actor": "club A administrator",
+      "method": "GET",
+      "route": "/api/clubs/{id}/members",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club B administrator",
+      "method": "GET",
+      "route": "/api/clubs/{id}/members",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club A administrator",
+      "method": "PUT",
+      "route": "/api/clubs/{id}/members/{id}",
+      "status": 204
+    },
+    {
+      "actor": "club A administrator",
+      "method": "POST",
+      "route": "/api/clubs/{id}/materials",
+      "status": 201
+    },
+    {
+      "actor": "applicant",
+      "method": "GET",
+      "route": "/api/materials/{id}",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "SuperUser",
+      "method": "DELETE",
+      "route": "/api/clubs/{id}",
+      "status": 204
+    },
+    {
+      "actor": "applicant",
+      "method": "GET",
+      "route": "/api/materials/{id}",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club A administrator",
+      "method": "GET",
+      "route": "/api/applications/{id}",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club A administrator",
+      "method": "GET",
+      "route": "/api/clubs/{id}/members",
+      "status": 404,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    },
+    {
+      "actor": "club A administrator",
+      "method": "DELETE",
+      "route": "/api/clubs/{id}/members/{id}",
+      "status": 409
+    },
+    {
+      "actor": "applicant",
+      "method": "GET",
+      "route": "/api/applications/{id}",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "no-store",
+      "content_type_options": "nosniff"
+    }
+  ],
+  "observed": {
+    "club_administrator_role_verified": true,
+    "unrelated_actor_received_only_generic_error": true,
+    "denied_membership_change_left_roster_unchanged_for_applicant": true,
+    "member_removed_only_from_selected_club": true,
+    "saved_application_still_readable_by_owner": true
+  }
+}
