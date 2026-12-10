@@ -2,7 +2,7 @@
 
 ## Индекс свидетельств EK3
 
-Последний снимок с проверками M3 — `1eed6dab4053ec3aa3e41d326aafb984d3f93513`. Зафиксированные ниже тесты выполнены локально на Windows (Go 1.27.3, PostgreSQL 18.1, отдельная БД). Указанный SHA определяет исходники проверки. Идентификатор финального контейнера и новые результаты команда внесёт при выборе кандидата. [Локальный прогон Go](reports/security/m3-verification/go-tests.jsonl) · [Условия прогона](reports/security/m3-verification/README.md) · [Решение S13](RELEASE_DECISION.md)
+Последний снимок с проверками M3 — `1eed6dab4053ec3aa3e41d326aafb984d3f93513`. Зафиксированные ниже тесты выполнены локально на Windows (Go 1.27.3, PostgreSQL 18.1, отдельная БД). Проверки образа, зависимостей и доступа после архива выполнены на кандидате `1e7a0af1e14998afa36704403dcb3de932c83498`. [Локальный прогон Go](reports/security/m3-verification/go-tests.jsonl) · [Условия прогона](reports/security/m3-verification/README.md) · [Решение S13](RELEASE_DECISION.md)
 
 Связи исходных требований и проектных решений зафиксированы в [модели угроз](THREAT_MODEL.md), [требованиях](SECURITY_REQUIREMENTS.md) и [обзоре решений](SECURITY_DESIGN.md). Во всех строках журнала ниже названия позволяют найти соответствующий результат теста.
 
@@ -20,10 +20,10 @@
 
 | Проверка комплекта | Где результат |
 | --- | --- |
-| Сборка, тесты и стенд | [Локальная проверка M3](reports/security/m3-verification/README.md), [CI проекта](.github/workflows/ci.yml) и [команды воспроизведения](PROJECT.md#10-локальный-запуск). Для Docker нужен результат на SHA кандидата. |
+| Сборка, тесты и стенд | Стенд и тесты на PostgreSQL 15 и 18 прошли на SHA кандидата. [Запуск CI](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342) · [Локальная проверка M3](reports/security/m3-verification/README.md) · [Команды воспроизведения](PROJECT.md#10-локальный-запуск) |
 | SAST и поиск секретов | [Сохранённый разбор S09](SECURITY_ANALYSIS.md), [решения по сигналам](security-reviewed.json) и [повторный прогон M3](reports/security/m3-verification/README.md). |
-| Образ приложения и CycloneDX SBOM | [Исходный результат M1](reports/security/s11-image/findings.md) с SHA, image ID, CI-артефактом и разбором. На кандидате требуется сверить состав и повторить проверку после изменения сборки. |
-| SCA для Go и npm, DAST, общий реестр | Результаты проверки зависимостей собраны в [реестре](SECURITY_ANALYSIS.md#проверка-зависимостей-s11). Динамические проходы M4 повторены на [общей сборке из #21](reports/security/m4-verification/README.md#повтор-на-общей-сборке). |
+| Образ приложения и CycloneDX SBOM | В отчёте M1 указаны SHA и ID для обеих сборок. [Сравнение образов](reports/security/s11-image/findings.md) · [Trivy кандидата](reports/security/s11-image/1e7a0af/image-scan.json) · [SBOM того же образа](reports/security/s11-image/1e7a0af/sbom.cdx.json). |
+| SCA для Go и npm, DAST, общий реестр | Результаты проверки зависимостей собраны в [реестре](SECURITY_ANALYSIS.md#проверка-зависимостей-s11). [SCA кандидата](reports/security/s11-sca/1e7a0af/run-info.txt) · [Чтение материалов A и B после архива, M1](reports/security/m1-verification/http-ek3.json). Динамические проходы M4 повторены на [общей сборке из #21](reports/security/m4-verification/README.md#повтор-на-общей-сборке). |
 
 ## Свидетельство S06–S07: решение по заявке клуба
 
