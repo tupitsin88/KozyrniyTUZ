@@ -57,3 +57,5 @@ Go API подключается к PostgreSQL, применяет миграци
 - [Индивидуальный вклад](CONTRIBUTIONS.md)
 - [Использование генеративного ИИ](AI_USAGE.md)
 - [Статический анализ, поиск секретов и решения S09](SECURITY_ANALYSIS.md)
+- [Индекс свидетельств EK3](SECURITY_EVIDENCE.md#индекс-свидетельств-ek3)
+- [Решение о выпуске S13](RELEASE_DECISION.md)

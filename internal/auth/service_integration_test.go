@@ -6,8 +6,13 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"encoding/base64"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
+	"net/http"
+	"net/http/httptest"
+	"net/http/httputil"
 	"net/url"
 	"os"
 	"strings"
@@ -241,6 +246,100 @@ func TestPostgresAuthenticationLifecycle(t *testing.T) {
 		if exists == candidate.remove {
 			t.Errorf("session %q exists = %t, remove = %t", candidate.name, exists, candidate.remove)
 		}
+	}
+
+	t.Run("SR-10 HTTP responses and server logs omit plaintext passwords", func(t *testing.T) {
+		verifyPasswordDoesNotReachOutputs(t, ctx, db, service, settings)
+	})
+}
+
+func verifyPasswordDoesNotReachOutputs(t *testing.T, ctx context.Context, db *sql.DB, service *Service, settings config.Config) {
+	t.Helper()
+	const login = "auth_http_evidence"
+	const password = "sample password for HTTP evidence"
+	const wrongPassword = "different password for HTTP evidence"
+	var applicationLog, httpLog bytes.Buffer
+	previousLog := log.Writer()
+	log.SetOutput(&applicationLog)
+	defer log.SetOutput(previousLog)
+
+	checkRedacted := func(output []byte, destination string) {
+		t.Helper()
+		for _, value := range []string{password, wrongPassword} {
+			if bytes.Contains(output, []byte(value)) {
+				t.Errorf("%s contains a plaintext test password", destination)
+			}
+		}
+	}
+	postCredentials := func(server *httptest.Server, path, inputPassword string, wantStatus int) {
+		t.Helper()
+		body, err := json.Marshal(credentials{Login: login, Password: inputPassword})
+		if err != nil {
+			t.Fatal(err)
+		}
+		request, err := http.NewRequestWithContext(ctx, http.MethodPost, server.URL+path, bytes.NewReader(body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		request.Header.Set("Content-Type", "application/json")
+		request.Header.Set("Origin", settings.TrustedOrigin)
+		response, err := server.Client().Do(request)
+		if err != nil {
+			t.Fatalf("%s: HTTP request failed: %v", path, err)
+		}
+		defer response.Body.Close()
+		rawResponse, err := httputil.DumpResponse(response, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		checkRedacted(rawResponse, path+" response")
+		if response.StatusCode != wantStatus {
+			t.Fatalf("%s response = %d, want %d", path, response.StatusCode, wantStatus)
+		}
+	}
+	startServer := func(service *Service) *httptest.Server {
+		t.Helper()
+		server := httptest.NewUnstartedServer(NewHTTPHandler(service))
+		server.Config.ErrorLog = log.New(&httpLog, "", 0)
+		server.Start()
+		t.Cleanup(server.Close)
+		return server
+	}
+
+	server := startServer(service)
+	postCredentials(server, "/api/register", password, http.StatusCreated)
+	postCredentials(server, "/api/login", password, http.StatusOK)
+	postCredentials(server, "/api/login", wrongPassword, http.StatusUnauthorized)
+
+	var stored string
+	if err := db.QueryRowContext(ctx, "SELECT password_verifier FROM users WHERE login = $1", login).Scan(&stored); err != nil {
+		t.Fatal(err)
+	}
+	checkRedacted([]byte(stored), "stored password verifier")
+	if !strings.HasPrefix(stored, "v=1$argon2id$") {
+		t.Fatal("database did not store a versioned Argon2id verifier")
+	}
+
+	closedDB, err := sql.Open("pgx", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := closedDB.Close(); err != nil {
+		t.Fatal(err)
+	}
+	unavailableService, err := NewService(closedDB, settings)
+	if err != nil {
+		t.Fatal(err)
+	}
+	unavailableServer := startServer(unavailableService)
+	postCredentials(unavailableServer, "/api/login", password, http.StatusInternalServerError)
+	server.Close()
+	unavailableServer.Close()
+
+	checkRedacted(applicationLog.Bytes(), "application log")
+	checkRedacted(httpLog.Bytes(), "HTTP error log")
+	if !t.Failed() {
+		t.Log("SR-10: registration 201, login 200, rejected login 401 and database error 500; neither HTTP responses nor server logs contained the test passwords; PostgreSQL stored an Argon2id verifier")
 	}
 }
 
