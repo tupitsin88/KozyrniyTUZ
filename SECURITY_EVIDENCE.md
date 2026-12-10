@@ -1,6 +1,33 @@
-# Свидетельство S06–S07: решение по заявке клуба
+# Свидетельства безопасности
 
-## Проверяемое свойство
+## Индекс свидетельств EK3
+
+Последний снимок с проверками M3 — `1eed6dab4053ec3aa3e41d326aafb984d3f93513`. Зафиксированные ниже тесты выполнены локально на Windows (Go 1.27.3, PostgreSQL 18.1, отдельная БД). Указанный SHA определяет исходники проверки. Идентификатор финального контейнера и новые результаты команда внесёт при выборе кандидата. [Локальный прогон Go](reports/security/m3-verification/go-tests.jsonl) · [Условия прогона](reports/security/m3-verification/README.md) · [Решение S13](RELEASE_DECISION.md)
+
+Связи исходных требований и проектных решений зафиксированы в [модели угроз](THREAT_MODEL.md), [требованиях](SECURITY_REQUIREMENTS.md) и [обзоре решений](SECURITY_DESIGN.md). Во всех строках журнала ниже названия позволяют найти соответствующий результат теста.
+
+| Угроза, требование и решение | Реализация | Проверка и вывод |
+| --- | --- | --- |
+| T-01 → SR-01 → D-02, чтение материала | [Чтение материалов](internal/auth/materials_archive_http.go#L141) | `TestPostgresMaterialsAndArchiveLifecycle`, метки T-01. Участник клуба прочитал материал (200). Посторонний, администратор другого клуба и SuperUser получили 404 с общей ошибкой. [Журнал](reports/security/m3-verification/go-tests.jsonl) |
+| T-03 → SR-03, SR-09 → D-01, D-02, право архивировать | [Разбор сессии](internal/auth/service.go#L294), [обработчик архивирования](internal/auth/materials_archive_http.go#L193) | `TestPostgresMaterialsAndArchiveLifecycle`, метки T-03. User и клубный администратор получили 403. Тело с данными субъекта отклонено с 400. После каждого отказа клуб активен. SuperUser архивировал клуб (204), в БД установлено время архивирования. [Журнал](reports/security/m3-verification/go-tests.jsonl) |
+| T-04 → SR-01, SR-03–SR-06 → D-02, D-03, старые права после архива | [Архивирование](internal/auth/materials_archive_http.go#L350), [чтение и решение по заявке](internal/auth/applications_http.go) | `TestPostgresMaterialsAndArchiveLifecycle` и `TestPostgresApplicationAndMembershipLifecycle` прошли. Материалы и связи сохраняются. Чтение материалов и управление закрываются при старом членстве и полномочиях. Владелец сохраняет доступ к своей заявке. [Тест архива](internal/auth/materials_archive_integration_test.go) · [Тест заявок](internal/auth/applications_integration_test.go) · [Журнал](reports/security/m3-verification/go-tests.jsonl) |
+| T-05 → SR-04 → D-02, D-03, решение по заявке | [Транзакция решения](internal/auth/applications_http.go#L542) | `TestPostgresApplicationAndMembershipLifecycle` прошёл со всеми подтестами. Зафиксированы отказ без раскрытия, разрешение своему администратору, сохранность первого решения, согласованность при конкуренции и откат. [Исходное свидетельство](#проверяемое-свойство) · [Журнал нового прогона](reports/security/m3-verification/go-tests.jsonl) |
+| T-06 → SR-05 → D-02, D-03, членство своего клуба | [Изменение членства](internal/auth/applications_http.go#L614) | `TestPostgresApplicationAndMembershipLifecycle` проверяет отказ чужому администратору и независимость членства в двух клубах. `TestPostgresMaterialsAndArchiveLifecycle` проверяет ограничения чтения списка участников. [Тесты](internal/auth/applications_integration_test.go) · [Журнал](reports/security/m3-verification/go-tests.jsonl) |
+| T-07 → SR-06 → D-02, D-03, изменение материала | [Создание и обновление](internal/auth/materials_archive_http.go#L288) | `TestPostgresMaterialsAndArchiveLifecycle`, метки T-07. Свой администратор получил 201 при создании и 200 при обновлении. После запрещённых операций количество, содержимое и атрибуты записей не изменились. [Журнал](reports/security/m3-verification/go-tests.jsonl) |
+| T-10 → SR-10 → D-04, защита пароля | [Проверочный результат](internal/auth/password.go), [HTTP регистрации и входа](internal/auth/http.go) | `TestPostgresAuthenticationLifecycle` и `TestHashPasswordUsesUniqueArgon2idSalt` прошли. Запись имеет формат Argon2id. Тестовые пароли отсутствуют в HTTP-ответах и журналах приложения и HTTP-сервера при статусах 201, 200, 401 и контролируемом 500. [Журнал](reports/security/m3-verification/go-tests.jsonl) |
+
+Стенд проверки пароля исполняет настоящие HTTP-запросы к обработчику на loopback. Проверяются ответы с заголовками, записанный verifier и вывод двух логгеров Go. Область проверки ограничена журналами процесса с тестовой конфигурацией. Логи внешнего прокси, PostgreSQL и иной инфраструктуры в эту проверку не входили. Проверка права архивирования выполнена с действительными тестовыми сессиями и фактическим состоянием PostgreSQL после каждого отказа.
+
+| Проверка комплекта | Где результат |
+| --- | --- |
+| Сборка, тесты и стенд | [Локальная проверка M3](reports/security/m3-verification/README.md), [CI проекта](.github/workflows/ci.yml) и [команды воспроизведения](PROJECT.md#10-локальный-запуск). Для Docker нужен результат на SHA кандидата. |
+| SAST и поиск секретов | [Сохранённый разбор S09](SECURITY_ANALYSIS.md), [решения по сигналам](security-reviewed.json) и [повторный прогон M3](reports/security/m3-verification/README.md). |
+| Образ приложения и CycloneDX SBOM | [Исходный результат M1](reports/security/s11-image/findings.md) с SHA, image ID, CI-артефактом и разбором. На кандидате требуется сверить состав и повторить проверку после изменения сборки. |
+| SCA для Go и npm, DAST, общий реестр | Результаты проверок зависимостей и динамических проходов M4 собраны в [реестре](SECURITY_ANALYSIS.md#проверка-зависимостей-s11). Для финальной сдачи нужны результаты на общем SHA кандидата. |
+
+## Свидетельство S06–S07: решение по заявке клуба
+
+### Проверяемое свойство
 
 Цепочка проекта: `T-05 → SR-04 → D-02/D-03`.
 
@@ -13,7 +40,7 @@
 Это подтверждение уже обеспеченного свойства, а не цепочка исправления
 найденного дефекта. Искусственная уязвимость в проект не вносилась.
 
-## Механизм
+### Механизм
 
 - Начальная матрица связей фиксирует `T-05 → SR-04 → D-02/D-03` в
   [SECURITY_DESIGN.md](SECURITY_DESIGN.md).
@@ -27,7 +54,7 @@
 - Автоматическая проверка находится в
   [applications_integration_test.go](internal/auth/applications_integration_test.go#L251).
 
-## Версия и условия
+### Версия и условия
 
 | Параметр | Значение |
 | --- | --- |
@@ -44,7 +71,7 @@
 `AUTH_TEST_DATABASE_URL` PostgreSQL-сценарий будет пропущен и не является
 фактическим подтверждением свойства.
 
-## Исходные данные и фактические результаты
+### Исходные данные и фактические результаты
 
 Тест создаёт два активных клуба и реальные серверные сессии четырёх
 релевантных субъектов. Заявка пользователя `applicantone` принадлежит клубу A
@@ -65,7 +92,7 @@
 состояния после отказа. Конкурентная проверка и принудительный сбой подтверждают
 наблюдаемые свойства транзакционного решения `D-03`.
 
-## Воспроизведение
+### Воспроизведение
 
 ```bash
 export AUTH_TEST_DATABASE_URL='postgres://club_app:<пароль>@127.0.0.1:5432/club_membership_test?sslmode=disable'
@@ -103,7 +130,22 @@ go test -count=1 ./...  — все пакеты прошли, интеграци
 go vet ./...            — exit code 0, диагностик нет
 ```
 
-## Вывод и границы
+### Повторная проверка на b9c9828
+
+Тест из [PR № 13](https://github.com/tupitsin88/KozyrniyTUZ/pull/13) повторно прошёл в [CI № 33, попытка 1](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/47663129575) на `main`, commit `b9c98284e5da7b1c2df1676d7e42d9de5425593a`. В каждом задании прошли 95 тестов и подтестов без пропусков. Ниже сохранены события `observed:` и `pass` из `go test -json` для `TestPostgresApplicationAndMembershipLifecycle` и его подтестов.
+
+| Среда | Журнал T-05 | Полный артефакт CI |
+| --- | --- | --- |
+| PostgreSQL 15 | [События теста](reports/security/applications/pg15.jsonl) | [verification-pg15-1](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/47663129575/artifacts/15993865039) |
+| PostgreSQL 18 | [События теста](reports/security/applications/pg18.jsonl) | [verification-pg18-1](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/47663129575/artifacts/15993172852) |
+
+Чужой администратор получил 404 без текста заявки. В БД остались `pending`, пустые `administrator_id` и `decided_at`, членств 0. Свой администратор получил 200, статус `approved`, заполненные данные решения и одно членство. Повторное противоположное решение получило 409 и сохранило первое решение. При сбое вставки членства ответ был 500, заявка осталась `pending` без членства. В конкурентной проверке на обеих версиях один запрос получил 200, другой 409. На PostgreSQL 15 сохранился `rejected` без членства, на PostgreSQL 18 — `approved` с одним членством.
+
+После обновления зависимостей та же проверка выполнена локально на рабочем дереве поверх `b9c9828` с Go 1.26.11. В двух обычных прогонах конкурентное одобрение получило 200, противоположное решение — 409; в БД одно членство. На PostgreSQL 15.20 и 18.7 обычные прогоны и прогоны с `-race` прошли без пропусков. [PostgreSQL 15](reports/security/s11-sca/after/t05-pg15.jsonl) · [PostgreSQL 18](reports/security/s11-sca/after/t05-pg18.jsonl) · [Сводка проверки](reports/security/s11-sca/after/validation.json).
+
+В артефакте сдаваемого SHA результат проверяется по имени этого теста в `go-tests.jsonl`, а сам SHA — в `run-info.txt`.
+
+### Вывод и границы
 
 На commit `3883bf44c364` подтверждено, что обработчик решения заявки принуждает
 `SR-04` для проверенных ролей и клубов, не раскрывает текст при отказе, сохраняет

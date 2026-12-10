@@ -369,12 +369,34 @@ func TestPostgresMaterialsAndArchiveLifecycle(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	var status string
+	var archivedAt sql.NullTime
+	assertClubActive := func() {
+		t.Helper()
+		if err := db.QueryRowContext(ctx, "SELECT status, archived_at FROM clubs WHERE id = $1", clubA).Scan(&status, &archivedAt); err != nil {
+			t.Fatal(err)
+		}
+		if status != "active" || archivedAt.Valid {
+			t.Fatalf("club state after denied archive = %q, archived_at valid=%t", status, archivedAt.Valid)
+		}
+	}
+
 	if response := archive(adminA, clubA, settings.TrustedOrigin, adminA.csrf, ""); response.Code != http.StatusForbidden {
 		t.Fatalf("club administrator archive status = %d, want %d", response.Code, http.StatusForbidden)
 	}
+	assertClubActive()
 	if response := archive(outsider, clubA, settings.TrustedOrigin, outsider.csrf, ""); response.Code != http.StatusForbidden {
 		t.Fatalf("ordinary user archive status = %d, want %d", response.Code, http.StatusForbidden)
 	}
+	assertClubActive()
+	identityDetails, err := json.Marshal(map[string]string{"user_id": member.userID, "global_role": "User"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response := archive(outsider, clubA, settings.TrustedOrigin, outsider.csrf, string(identityDetails)); response.Code != http.StatusBadRequest {
+		t.Fatalf("archive with identity fields status = %d, want %d", response.Code, http.StatusBadRequest)
+	}
+	assertClubActive()
 	if response := archive(adminA, clubA, "", adminA.csrf, ""); response.Code != http.StatusForbidden {
 		t.Fatalf("archive without Origin status = %d", response.Code)
 	}
@@ -384,17 +406,18 @@ func TestPostgresMaterialsAndArchiveLifecycle(t *testing.T) {
 	if response := archive(root, clubA, settings.TrustedOrigin, root.csrf, `{}`); response.Code != http.StatusBadRequest {
 		t.Fatalf("archive with client body status = %d", response.Code)
 	}
+	assertClubActive()
+	t.Log("T-03 / SR-09: archive denied User and club administrator with 403, rejected submitted identity fields with 400 and left the club active")
 	if response := archive(root, clubA, settings.TrustedOrigin, root.csrf, ""); response.Code != http.StatusNoContent {
 		t.Fatalf("SuperUser archive status = %d; body=%s", response.Code, response.Body.String())
 	}
-	var status string
-	var archivedAt sql.NullTime
 	if err := db.QueryRowContext(ctx, "SELECT status, archived_at FROM clubs WHERE id = $1", clubA).Scan(&status, &archivedAt); err != nil {
 		t.Fatal(err)
 	}
 	if status != "archived" || !archivedAt.Valid {
 		t.Fatalf("archived club state = %q, archived_at valid=%t", status, archivedAt.Valid)
 	}
+	t.Log("T-03: authenticated SuperUser archived the club and the database recorded the archive time")
 	var keptMaterials, keptMemberships, keptAdministrators int
 	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM materials WHERE club_id = $1", clubA).Scan(&keptMaterials); err != nil {
 		t.Fatal(err)
