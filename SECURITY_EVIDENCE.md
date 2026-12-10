@@ -23,7 +23,7 @@
 | Сборка, тесты и стенд | [Локальная проверка M3](reports/security/m3-verification/README.md), [CI проекта](.github/workflows/ci.yml) и [команды воспроизведения](PROJECT.md#10-локальный-запуск). Для Docker нужен результат на SHA кандидата. |
 | SAST и поиск секретов | [Сохранённый разбор S09](SECURITY_ANALYSIS.md), [решения по сигналам](security-reviewed.json) и [повторный прогон M3](reports/security/m3-verification/README.md). |
 | Образ приложения и CycloneDX SBOM | [Исходный результат M1](reports/security/s11-image/findings.md) с SHA, image ID, CI-артефактом и разбором. На кандидате требуется сверить состав и повторить проверку после изменения сборки. |
-| SCA для Go и npm, DAST, общий реестр | Результаты проверок зависимостей и динамических проходов M4 собраны в [реестре](SECURITY_ANALYSIS.md#проверка-зависимостей-s11). Для финальной сдачи нужны результаты на общем SHA кандидата. |
+| SCA для Go и npm, DAST, общий реестр | Результаты проверки зависимостей собраны в [реестре](SECURITY_ANALYSIS.md#проверка-зависимостей-s11). Динамические проходы M4 повторены на [общей сборке из #21](reports/security/m4-verification/README.md#повтор-на-общей-сборке). |
 
 ## Свидетельство S06–S07: решение по заявке клуба
 
@@ -158,3 +158,7 @@ go vet ./...            — exit code 0, диагностик нет
 неопределённый результат потери соединения во время `COMMIT`. HTTP-запросы
 выполняются через in-process handler, поэтому reverse proxy и внешняя сеть в
 область свидетельства не входят.
+
+## Проверка M4
+
+В [отчёте M4](reports/security/m4-verification/README.md) собраны результаты по T-02, T-04 и T-06. После слияния #18 и #20 публичный и ролевой HTTP-прогоны повторили на общем SHA `84e3552`. В [журнале](reports/security/m4-verification/http-ek3.json) зафиксированы ответы и закрытая операция под ролью администратора клуба. [Результаты Go и Playwright](reports/security/m4-verification/checks-ek3.json)
