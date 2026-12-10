@@ -1,0 +1,3181 @@
+{
+  "config": {
+    "protocol_version": "v1.0.0",
+    "scanner_name": "govulncheck",
+    "scanner_version": "v1.10.0",
+    "db": "https://vuln.go.dev",
+    "db_last_modified": "2026-12-04T21:12:45Z",
+    "go_version": "go1.26.9",
+    "scan_level": "symbol",
+    "scan_mode": "source"
+  }
+}
+{
+  "SBOM": {
+    "go_version": "go1.26.9",
+    "modules": [
+      {
+        "path": "github.com/tupitsin88/KozyrniyTUZ"
+      },
+      {
+        "path": "github.com/jackc/pgpassfile",
+        "version": "v1.0.0"
+      },
+      {
+        "path": "github.com/jackc/pgservicefile",
+        "version": "v0.0.0-20240606120523-5a60cdf6a761"
+      },
+      {
+        "path": "github.com/jackc/pgx/v5",
+        "version": "v5.9.2"
+      },
+      {
+        "path": "github.com/jackc/puddle/v2",
+        "version": "v2.2.2"
+      },
+      {
+        "path": "golang.org/x/crypto",
+        "version": "v0.58.0"
+      },
+      {
+        "path": "golang.org/x/sync",
+        "version": "v0.24.0"
+      },
+      {
+        "path": "golang.org/x/sys",
+        "version": "v0.49.0"
+      },
+      {
+        "path": "golang.org/x/text",
+        "version": "v0.43.0"
+      },
+      {
+        "path": "stdlib",
+        "version": "v1.26.9"
+      }
+    ],
+    "roots": [
+      "github.com/tupitsin88/KozyrniyTUZ/cmd/server"
+    ]
+  }
+}
+{
+  "osv": {
+    "schema_version": "1.3.1",
+    "id": "GO-2026-5932",
+    "modified": "2026-11-02T22:01:43Z",
+    "published": "2026-07-07T22:15:29Z",
+    "summary": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+    "details": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
+    "affected": [
+      {
+        "package": {
+          "name": "golang.org/x/crypto",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0.58.1-0.20261009181718-2f1f834330b2"
+              }
+            ]
+          }
+        ],
+        "ecosystem_specific": {
+          "imports": [
+            {
+              "path": "golang.org/x/crypto/openpgp"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/packet"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/armor"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/clearsign"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/errors"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/elgamal"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/s2k"
+            }
+          ]
+        }
+      },
+      {
+        "package": {
+          "name": "golang.org/x/crypto/openpgp",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              }
+            ]
+          }
+        ],
+        "ecosystem_specific": {
+          "imports": [
+            {
+              "path": "golang.org/x/crypto/openpgp"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/packet"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/armor"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/clearsign"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/errors"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/elgamal"
+            },
+            {
+              "path": "golang.org/x/crypto/openpgp/s2k"
+            }
+          ]
+        }
+      }
+    ],
+    "references": [
+      {
+        "type": "REPORT",
+        "url": "https://go.dev/issue/44226"
+      },
+      {
+        "type": "WEB",
+        "url": "https://go.dev/issue/81227"
+      }
+    ],
+    "database_specific": {
+      "url": "https://pkg.go.dev/vuln/GO-2026-5932",
+      "review_status": "REVIEWED"
+    }
+  }
+}
+{
+  "osv": {
+    "schema_version": "1.3.1",
+    "id": "GO-2026-6809",
+    "modified": "2026-10-21T00:27:29Z",
+    "published": "2026-10-21T00:27:29Z",
+    "aliases": [
+      "CVE-2026-111943"
+    ],
+    "summary": "Distrust compromised intermediate certificates in crypto/x509",
+    "details": "On most platforms, Go uses the given system root certificates. However, in some narrower cases, the system trust stores may not be updated without further action.\n\nTo defend against the narrower set of cases that may remain affected, a denylist was added in crypto/x509 to return an error when calling Verify with any of the known intermediate certificates that are no longer considered to be trustworthy.",
+    "affected": [
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.26.10"
+              },
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.3"
+              }
+            ]
+          }
+        ],
+        "ecosystem_specific": {
+          "imports": [
+            {
+              "path": "crypto/x509",
+              "symbols": [
+                "Certificate.Verify"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "references": [
+      {
+        "type": "FIX",
+        "url": "https://go.dev/cl/851047"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://go.dev/issue/82345"
+      },
+      {
+        "type": "WEB",
+        "url": "https://groups.google.com/g/golang-announce/c/66pojueaQek"
+      }
+    ],
+    "database_specific": {
+      "url": "https://pkg.go.dev/vuln/GO-2026-6809",
+      "review_status": "REVIEWED"
+    }
+  }
+}
+{
+  "osv": {
+    "schema_version": "1.3.1",
+    "id": "GO-2026-6859",
+    "modified": "2026-11-11T02:51:11Z",
+    "published": "2026-11-11T02:51:11Z",
+    "aliases": [
+      "CVE-2026-97054"
+    ],
+    "summary": "HTTP/1 server crash due to MaxBytesReader header race in net/http",
+    "details": "For HTTP/1 servers, when MaxBytesReader's limit is exceeded, \"Connection: close\" header is automatically set without synchronization, which might race with another header being set explicitly in the server handler. As a result, an HTTP/1 server that utilizes MaxBytesReader or MaxBytesHandler can crash due to runtime panic if its handler reads the request body concurrently with writing the response header.",
+    "affected": [
+      {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "ranges": [
+          {
+            "type": "SEMVER",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1.26.11"
+              },
+              {
+                "introduced": "1.27.0-0"
+              },
+              {
+                "fixed": "1.27.4"
+              }
+            ]
+          }
+        ],
+        "ecosystem_specific": {
+          "imports": [
+            {
+              "path": "net/http",
+              "symbols": [
+                "CanonicalHeaderKey",
+                "Client.CloseIdleConnections",
+                "Client.Do",
+                "Client.Get",
+                "Client.Head",
+                "Client.Post",
+                "Client.PostForm",
+                "ClientConn.Close",
+                "ClientConn.RoundTrip",
+                "Cookie.String",
+                "Cookie.Valid",
+                "CrossOriginProtection.AddInsecureBypassPattern",
+                "CrossOriginProtection.AddTrustedOrigin",
+                "CrossOriginProtection.Check",
+                "Dir.Open",
+                "Error",
+                "Get",
+                "Handle",
+                "HandleFunc",
+                "HandlerFunc.ServeHTTP",
+                "Head",
+                "Header.Add",
+                "Header.Del",
+                "Header.Get",
+                "Header.Set",
+                "Header.Values",
+                "Header.Write",
+                "Header.WriteSubset",
+                "ListenAndServe",
+                "ListenAndServeTLS",
+                "NewRequest",
+                "NewRequestWithContext",
+                "NotFound",
+                "ParseCookie",
+                "ParseSetCookie",
+                "ParseTime",
+                "Post",
+                "PostForm",
+                "ProxyFromEnvironment",
+                "ReadRequest",
+                "ReadResponse",
+                "Redirect",
+                "Request.AddCookie",
+                "Request.BasicAuth",
+                "Request.Cookie",
+                "Request.Cookies",
+                "Request.CookiesNamed",
+                "Request.FormFile",
+                "Request.FormValue",
+                "Request.MultipartReader",
+                "Request.ParseForm",
+                "Request.ParseMultipartForm",
+                "Request.PostFormValue",
+                "Request.Referer",
+                "Request.SetBasicAuth",
+                "Request.UserAgent",
+                "Request.Write",
+                "Request.WriteProxy",
+                "Response.Cookies",
+                "Response.Location",
+                "Response.Write",
+                "ResponseController.EnableFullDuplex",
+                "ResponseController.Flush",
+                "ResponseController.Hijack",
+                "ResponseController.SetReadDeadline",
+                "ResponseController.SetWriteDeadline",
+                "Serve",
+                "ServeContent",
+                "ServeFile",
+                "ServeFileFS",
+                "ServeMux.Handle",
+                "ServeMux.HandleFunc",
+                "ServeMux.ServeHTTP",
+                "ServeTLS",
+                "Server.Close",
+                "Server.ListenAndServe",
+                "Server.ListenAndServeTLS",
+                "Server.Serve",
+                "Server.ServeTLS",
+                "Server.SetKeepAlivesEnabled",
+                "Server.Shutdown",
+                "SetCookie",
+                "Transport.CancelRequest",
+                "Transport.Clone",
+                "Transport.CloseIdleConnections",
+                "Transport.NewClientConn",
+                "Transport.RoundTrip",
+                "body.Close",
+                "body.Read",
+                "bodyEOFSignal.Close",
+                "bodyEOFSignal.Read",
+                "bodyLocked.Read",
+                "bufioFlushWriter.Write",
+                "cancelTimerBody.Close",
+                "cancelTimerBody.Read",
+                "checkConnErrorWriter.Write",
+                "chunkWriter.Write",
+                "connReader.Read",
+                "connectMethodKey.String",
+                "expectContinueReader.Close",
+                "expectContinueReader.Read",
+                "extraHeader.Write",
+                "fileHandler.ServeHTTP",
+                "fileTransport.RoundTrip",
+                "globalOptionsHandler.ServeHTTP",
+                "gzipReader.Close",
+                "gzipReader.Read",
+                "http1ClientConn.Close",
+                "http1ClientConn.RoundTrip",
+                "http2ClientConn.RoundTrip",
+                "http2Handler.ServeHTTP",
+                "http2ResponseWriter.Flush",
+                "http2ResponseWriter.FlushError",
+                "http2ResponseWriter.Push",
+                "http2RoundTripper.RoundTrip",
+                "http3ServerHandler.ServeHTTP",
+                "initALPNRequest.ServeHTTP",
+                "loggingConn.Close",
+                "loggingConn.Read",
+                "loggingConn.Write",
+                "maxBytesReader.Close",
+                "maxBytesReader.Read",
+                "onceCloseListener.Close",
+                "persistConn.Read",
+                "persistConnWriter.ReadFrom",
+                "persistConnWriter.Write",
+                "populateResponse.Write",
+                "populateResponse.WriteHeader",
+                "readTrackingBody.Close",
+                "readTrackingBody.Read",
+                "readWriteCloserBody.CloseWrite",
+                "readWriteCloserBody.Read",
+                "redirectHandler.ServeHTTP",
+                "response.Flush",
+                "response.FlushError",
+                "response.Hijack",
+                "response.ReadFrom",
+                "response.Write",
+                "response.WriteHeader",
+                "response.WriteString",
+                "serverHandler.ServeHTTP",
+                "socksDialer.DialWithConn",
+                "socksUsernamePassword.Authenticate",
+                "stringWriter.WriteString",
+                "timeoutHandler.ServeHTTP",
+                "timeoutWriter.Write",
+                "timeoutWriter.WriteHeader",
+                "transportReadFromServerError.Error",
+                "unencryptedHTTP2Request.ServeHTTP"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "references": [
+      {
+        "type": "FIX",
+        "url": "https://go.dev/cl/862185"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://go.dev/issue/82563"
+      },
+      {
+        "type": "WEB",
+        "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+      }
+    ],
+    "credits": [
+      {
+        "name": "Jakub Ciolek (https://ciolek.dev)"
+      }
+    ],
+    "database_specific": {
+      "url": "https://pkg.go.dev/vuln/GO-2026-6859",
+      "review_status": "REVIEWED"
+    }
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-5932",
+    "fixed_version": "v0.58.1-0.20261009181718-2f1f834330b2",
+    "trace": [
+      {
+        "module": "golang.org/x/crypto",
+        "version": "v0.58.0"
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6809",
+    "fixed_version": "v1.26.10",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9"
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9"
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http"
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6809",
+    "fixed_version": "v1.26.10",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/x509"
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Read",
+        "receiver": "*connReader",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 25982,
+          "line": 779,
+          "column": 23
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bufio",
+        "function": "Read",
+        "receiver": "*Reader",
+        "position": {
+          "filename": "src/bufio/bufio.go",
+          "offset": 6036,
+          "line": 231,
+          "column": 24
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadAtLeast",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12184,
+          "line": 335,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadFull",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12810,
+          "line": 354,
+          "column": 20
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/rand",
+        "function": "Read",
+        "position": {
+          "filename": "src/crypto/rand/rand.go",
+          "offset": 2037,
+          "line": 54,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "hashPassword",
+        "position": {
+          "filename": "internal/auth/password.go",
+          "offset": 667,
+          "line": 33,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "NewService",
+        "position": {
+          "filename": "internal/auth/service.go",
+          "offset": 2092,
+          "line": 72,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3122,
+          "line": 120,
+          "column": 37
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Close",
+        "receiver": "*Server",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 103155,
+          "line": 3120,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "serveHTTP",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 4799,
+          "line": 174,
+          "column": 20
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3789,
+          "line": 138,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Handle",
+        "receiver": "*ServeMux",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 93422,
+          "line": 2859,
+          "column": 22
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "newHandler",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 659,
+          "line": 31,
+          "column": 13
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3536,
+          "line": 132,
+          "column": 45
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Read",
+        "receiver": "*loggingConn",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 130442,
+          "line": 4035,
+          "column": 23
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadAtLeast",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12184,
+          "line": 335,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadFull",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12810,
+          "line": 354,
+          "column": 20
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/rand",
+        "function": "Read",
+        "position": {
+          "filename": "src/crypto/rand/rand.go",
+          "offset": 2037,
+          "line": 54,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "hashPassword",
+        "position": {
+          "filename": "internal/auth/password.go",
+          "offset": 667,
+          "line": 33,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "NewService",
+        "position": {
+          "filename": "internal/auth/service.go",
+          "offset": 2092,
+          "line": 72,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3122,
+          "line": 120,
+          "column": 37
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6809",
+    "fixed_version": "v1.26.10",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/x509",
+        "function": "Verify",
+        "receiver": "*Certificate",
+        "position": {
+          "filename": "src/crypto/x509/verify.go",
+          "offset": 18364,
+          "line": 542,
+          "column": 23
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "anyValidVerifiedChain",
+        "position": {
+          "filename": "src/crypto/tls/common.go",
+          "offset": 70425,
+          "line": 1890,
+          "column": 28
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "loadSession",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/handshake_client.go",
+          "offset": 13701,
+          "line": 424,
+          "column": 28
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "clientHandshake",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/handshake_client.go",
+          "offset": 7806,
+          "line": 236,
+          "column": 55
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "handshakeContext",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 49387,
+          "line": 1562,
+          "column": 32
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "HandshakeContext",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 48206,
+          "line": 1516,
+          "column": 27
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "serve",
+        "receiver": "*conn",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 60974,
+          "line": 1941,
+          "column": 37
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Serve",
+        "receiver": "*Server",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 114762,
+          "line": 3484,
+          "column": 3
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "serveHTTP$1",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 4432,
+          "line": 161,
+          "column": 30
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "serveHTTP",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 4390,
+          "line": 160,
+          "column": 2
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3789,
+          "line": 138,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Del",
+        "receiver": "Header",
+        "position": {
+          "filename": "src/net/http/header.go",
+          "offset": 2417,
+          "line": 80,
+          "column": 17
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "writeChunk",
+        "receiver": "*http2responseWriterState",
+        "position": {
+          "filename": "src/net/http/h2_bundle.go",
+          "offset": 231326,
+          "line": 6756,
+          "column": 22
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Write",
+        "receiver": "http2chunkWriter",
+        "position": {
+          "filename": "src/net/http/h2_bundle.go",
+          "offset": 229721,
+          "line": 6701,
+          "column": 28
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bufio",
+        "function": "Write",
+        "receiver": "*Writer",
+        "position": {
+          "filename": "src/bufio/bufio.go",
+          "offset": 19028,
+          "line": 682,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Fprintf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6683,
+          "line": 225,
+          "column": 18
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Printf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6941,
+          "line": 233,
+          "column": 16
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "putConn",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 40625,
+          "line": 1491,
+          "column": 14
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "releaseConn",
+        "receiver": "*driverConn",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 16469,
+          "line": 578,
+          "column": 15
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "pingDC",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 24978,
+          "line": 889,
+          "column": 9
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "PingContext",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 25363,
+          "line": 908,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/database",
+        "function": "Open",
+        "position": {
+          "filename": "internal/database/database.go",
+          "offset": 844,
+          "line": 39,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2788,
+          "line": 109,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Get",
+        "receiver": "Header",
+        "position": {
+          "filename": "src/net/http/header.go",
+          "offset": 1515,
+          "line": 49,
+          "column": 17
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "writeChunk",
+        "receiver": "*http2responseWriterState",
+        "position": {
+          "filename": "src/net/http/h2_bundle.go",
+          "offset": 231272,
+          "line": 6755,
+          "column": 31
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Write",
+        "receiver": "http2chunkWriter",
+        "position": {
+          "filename": "src/net/http/h2_bundle.go",
+          "offset": 229721,
+          "line": 6701,
+          "column": 28
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bufio",
+        "function": "Write",
+        "receiver": "*Writer",
+        "position": {
+          "filename": "src/bufio/bufio.go",
+          "offset": 19028,
+          "line": 682,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Fprintf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6683,
+          "line": 225,
+          "column": 18
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Printf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6941,
+          "line": 233,
+          "column": 16
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "putConn",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 40625,
+          "line": 1491,
+          "column": 14
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "releaseConn",
+        "receiver": "*driverConn",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 16469,
+          "line": 578,
+          "column": 15
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "pingDC",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 24978,
+          "line": 889,
+          "column": 9
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "PingContext",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 25363,
+          "line": 908,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/database",
+        "function": "Open",
+        "position": {
+          "filename": "internal/database/database.go",
+          "offset": 844,
+          "line": 39,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2788,
+          "line": 109,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Serve",
+        "receiver": "*Server",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 113372,
+          "line": 3424,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "serveHTTP$1",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 4432,
+          "line": 161,
+          "column": 30
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "serveHTTP",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 4390,
+          "line": 160,
+          "column": 2
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3789,
+          "line": 138,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Write",
+        "receiver": "checkConnErrorWriter",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 131068,
+          "line": 4056,
+          "column": 31
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bufio",
+        "function": "Write",
+        "receiver": "*Writer",
+        "position": {
+          "filename": "src/bufio/bufio.go",
+          "offset": 19028,
+          "line": 682,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Fprintf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6683,
+          "line": 225,
+          "column": 18
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Printf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6941,
+          "line": 233,
+          "column": 16
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "putConn",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 40625,
+          "line": 1491,
+          "column": 14
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "releaseConn",
+        "receiver": "*driverConn",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 16469,
+          "line": 578,
+          "column": 15
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "pingDC",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 24978,
+          "line": 889,
+          "column": 9
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "PingContext",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 25363,
+          "line": 908,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/database",
+        "function": "Open",
+        "position": {
+          "filename": "internal/database/database.go",
+          "offset": 844,
+          "line": 39,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2788,
+          "line": 109,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Write",
+        "receiver": "*response",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 51920,
+          "line": 1630,
+          "column": 20
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bytes",
+        "function": "WriteTo",
+        "receiver": "*Buffer",
+        "position": {
+          "filename": "src/bytes/buffer.go",
+          "offset": 9954,
+          "line": 279,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/jackc/pgx/v5",
+        "version": "v5.9.2",
+        "package": "github.com/jackc/pgx/v5/pgproto3",
+        "function": "writeTrace",
+        "receiver": "*tracer",
+        "position": {
+          "filename": "pgproto3/trace.go",
+          "offset": 13565,
+          "line": 391,
+          "column": 15
+        }
+      },
+      {
+        "module": "github.com/jackc/pgx/v5",
+        "version": "v5.9.2",
+        "package": "github.com/jackc/pgx/v5/pgproto3",
+        "function": "traceClose",
+        "receiver": "*tracer",
+        "position": {
+          "filename": "pgproto3/trace.go",
+          "offset": 6782,
+          "line": 197,
+          "column": 14
+        }
+      },
+      {
+        "module": "github.com/jackc/pgx/v5",
+        "version": "v5.9.2",
+        "package": "github.com/jackc/pgx/v5/pgproto3",
+        "function": "SendClose",
+        "receiver": "*Frontend",
+        "position": {
+          "filename": "pgproto3/frontend.go",
+          "offset": 5672,
+          "line": 194,
+          "column": 22
+        }
+      },
+      {
+        "module": "github.com/jackc/pgx/v5",
+        "version": "v5.9.2",
+        "package": "github.com/jackc/pgx/v5/pgconn",
+        "function": "Deallocate",
+        "receiver": "*PgConn",
+        "position": {
+          "filename": "pgconn/pgconn.go",
+          "offset": 31922,
+          "line": 982,
+          "column": 27
+        }
+      },
+      {
+        "module": "github.com/jackc/pgx/v5",
+        "version": "v5.9.2",
+        "package": "github.com/jackc/pgx/v5",
+        "function": "Deallocate",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "conn.go",
+          "offset": 12952,
+          "line": 384,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/jackc/pgx/v5",
+        "version": "v5.9.2",
+        "package": "github.com/jackc/pgx/v5/stdlib",
+        "function": "Close",
+        "receiver": "*Stmt",
+        "position": {
+          "filename": "stdlib/sql.go",
+          "offset": 18324,
+          "line": 604,
+          "column": 31
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "Close",
+        "receiver": "*driverStmt",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 20044,
+          "line": 727,
+          "column": 27
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "finalClose",
+        "receiver": "*driverConn",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 19286,
+          "line": 691,
+          "column": 11
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "Close",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 26394,
+          "line": 945,
+          "column": 13
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3066,
+          "line": 118,
+          "column": 2
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Write",
+        "receiver": "*chunkWriter",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 13573,
+          "line": 376,
+          "column": 24
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bufio",
+        "function": "Write",
+        "receiver": "*Writer",
+        "position": {
+          "filename": "src/bufio/bufio.go",
+          "offset": 19028,
+          "line": 682,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Fprintf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6683,
+          "line": 225,
+          "column": 18
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Printf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6941,
+          "line": 233,
+          "column": 16
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "putConn",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 40625,
+          "line": 1491,
+          "column": 14
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "releaseConn",
+        "receiver": "*driverConn",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 16469,
+          "line": 578,
+          "column": 15
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "pingDC",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 24978,
+          "line": 889,
+          "column": 9
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "PingContext",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 25363,
+          "line": 908,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/database",
+        "function": "Open",
+        "position": {
+          "filename": "internal/database/database.go",
+          "offset": 844,
+          "line": 39,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2788,
+          "line": 109,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "CanonicalHeaderKey",
+        "position": {
+          "filename": "src/net/http/header.go",
+          "offset": 6575,
+          "line": 234,
+          "column": 6
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "promoteUndeclaredTrailers",
+        "receiver": "*http2responseWriterState",
+        "position": {
+          "filename": "src/net/http/h2_bundle.go",
+          "offset": 236335,
+          "line": 6888,
+          "column": 39
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "writeChunk",
+        "receiver": "*http2responseWriterState",
+        "position": {
+          "filename": "src/net/http/h2_bundle.go",
+          "offset": 231124,
+          "line": 6748,
+          "column": 32
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Write",
+        "receiver": "http2chunkWriter",
+        "position": {
+          "filename": "src/net/http/h2_bundle.go",
+          "offset": 229721,
+          "line": 6701,
+          "column": 28
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bufio",
+        "function": "Write",
+        "receiver": "*Writer",
+        "position": {
+          "filename": "src/bufio/bufio.go",
+          "offset": 19028,
+          "line": 682,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Fprintf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6683,
+          "line": 225,
+          "column": 18
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Printf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6941,
+          "line": 233,
+          "column": 16
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "putConn",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 40625,
+          "line": 1491,
+          "column": 14
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "releaseConn",
+        "receiver": "*driverConn",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 16469,
+          "line": 578,
+          "column": 15
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "pingDC",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 24978,
+          "line": 889,
+          "column": 9
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "PingContext",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 25363,
+          "line": 908,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/database",
+        "function": "Open",
+        "position": {
+          "filename": "internal/database/database.go",
+          "offset": 844,
+          "line": 39,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2788,
+          "line": 109,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Read",
+        "receiver": "*body",
+        "position": {
+          "filename": "src/net/http/transfer.go",
+          "offset": 23957,
+          "line": 831,
+          "column": 16
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "Read",
+        "receiver": "*LimitedReader",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 16367,
+          "line": 479,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bytes",
+        "function": "ReadFrom",
+        "receiver": "*Buffer",
+        "position": {
+          "filename": "src/bytes/buffer.go",
+          "offset": 8303,
+          "line": 229,
+          "column": 17
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readFromUntil",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 28219,
+          "line": 837,
+          "column": 31
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readRecordOrCCS",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 20407,
+          "line": 626,
+          "column": 27
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readRecord",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 19242,
+          "line": 588,
+          "column": 26
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "Read",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 44056,
+          "line": 1393,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadAtLeast",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12184,
+          "line": 335,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadFull",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12810,
+          "line": 354,
+          "column": 20
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/rand",
+        "function": "Read",
+        "position": {
+          "filename": "src/crypto/rand/rand.go",
+          "offset": 2037,
+          "line": 54,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "hashPassword",
+        "position": {
+          "filename": "internal/auth/password.go",
+          "offset": 667,
+          "line": 33,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "NewService",
+        "position": {
+          "filename": "internal/auth/service.go",
+          "offset": 2092,
+          "line": 72,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3122,
+          "line": 120,
+          "column": 37
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Shutdown",
+        "receiver": "*Server",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 105239,
+          "line": 3170,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "serveHTTP",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 4751,
+          "line": 173,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3789,
+          "line": 138,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "HandleFunc",
+        "receiver": "*ServeMux",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 93846,
+          "line": 2872,
+          "column": 22
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "newHandler",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 562,
+          "line": 28,
+          "column": 16
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3536,
+          "line": 132,
+          "column": 45
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Read",
+        "receiver": "*bodyEOFSignal",
+        "position": {
+          "filename": "src/net/http/transport.go",
+          "offset": 95240,
+          "line": 3069,
+          "column": 26
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadAtLeast",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12184,
+          "line": 335,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadFull",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12810,
+          "line": 354,
+          "column": 20
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/rand",
+        "function": "Read",
+        "position": {
+          "filename": "src/crypto/rand/rand.go",
+          "offset": 2037,
+          "line": 54,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "hashPassword",
+        "position": {
+          "filename": "internal/auth/password.go",
+          "offset": 667,
+          "line": 33,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "NewService",
+        "position": {
+          "filename": "internal/auth/service.go",
+          "offset": 2092,
+          "line": 72,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3122,
+          "line": 120,
+          "column": 37
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Read",
+        "receiver": "bodyLocked",
+        "position": {
+          "filename": "src/net/http/transfer.go",
+          "offset": 29161,
+          "line": 1038,
+          "column": 22
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bytes",
+        "function": "ReadFrom",
+        "receiver": "*Buffer",
+        "position": {
+          "filename": "src/bytes/buffer.go",
+          "offset": 8303,
+          "line": 229,
+          "column": 17
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readFromUntil",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 28219,
+          "line": 837,
+          "column": 31
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readRecordOrCCS",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 20407,
+          "line": 626,
+          "column": 27
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readRecord",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 19242,
+          "line": 588,
+          "column": 26
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "Read",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 44056,
+          "line": 1393,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadAtLeast",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12184,
+          "line": 335,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadFull",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12810,
+          "line": 354,
+          "column": 20
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/rand",
+        "function": "Read",
+        "position": {
+          "filename": "src/crypto/rand/rand.go",
+          "offset": 2037,
+          "line": 54,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "hashPassword",
+        "position": {
+          "filename": "internal/auth/password.go",
+          "offset": 667,
+          "line": 33,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "NewService",
+        "position": {
+          "filename": "internal/auth/service.go",
+          "offset": 2092,
+          "line": 72,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3122,
+          "line": 120,
+          "column": 37
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Read",
+        "receiver": "*expectContinueReader",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 29341,
+          "line": 939,
+          "column": 34
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "Read",
+        "receiver": "*LimitedReader",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 16367,
+          "line": 479,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bytes",
+        "function": "ReadFrom",
+        "receiver": "*Buffer",
+        "position": {
+          "filename": "src/bytes/buffer.go",
+          "offset": 8303,
+          "line": 229,
+          "column": 17
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readFromUntil",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 28219,
+          "line": 837,
+          "column": 31
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readRecordOrCCS",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 20407,
+          "line": 626,
+          "column": 27
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readRecord",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 19242,
+          "line": 588,
+          "column": 26
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "Read",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 44056,
+          "line": 1393,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadAtLeast",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12184,
+          "line": 335,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadFull",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12810,
+          "line": 354,
+          "column": 20
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/rand",
+        "function": "Read",
+        "position": {
+          "filename": "src/crypto/rand/rand.go",
+          "offset": 2037,
+          "line": 54,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "hashPassword",
+        "position": {
+          "filename": "internal/auth/password.go",
+          "offset": 667,
+          "line": 33,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "NewService",
+        "position": {
+          "filename": "internal/auth/service.go",
+          "offset": 2092,
+          "line": 72,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3122,
+          "line": 120,
+          "column": 37
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Write",
+        "receiver": "*loggingConn",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 130234,
+          "line": 4028,
+          "column": 23
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Fprintf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6683,
+          "line": 225,
+          "column": 18
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "fmt",
+        "function": "Printf",
+        "position": {
+          "filename": "src/fmt/print.go",
+          "offset": 6941,
+          "line": 233,
+          "column": 16
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "putConn",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 40625,
+          "line": 1491,
+          "column": 14
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "releaseConn",
+        "receiver": "*driverConn",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 16469,
+          "line": 578,
+          "column": 15
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "pingDC",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 24978,
+          "line": 889,
+          "column": 9
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "database/sql",
+        "function": "PingContext",
+        "receiver": "*DB",
+        "position": {
+          "filename": "src/database/sql/sql.go",
+          "offset": 25363,
+          "line": 908,
+          "column": 18
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/database",
+        "function": "Open",
+        "position": {
+          "filename": "internal/database/database.go",
+          "offset": 844,
+          "line": 39,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2788,
+          "line": 109,
+          "column": 26
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Read",
+        "receiver": "*maxBytesReader",
+        "position": {
+          "filename": "src/net/http/request.go",
+          "offset": 39941,
+          "line": 1211,
+          "column": 26
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "bytes",
+        "function": "ReadFrom",
+        "receiver": "*Buffer",
+        "position": {
+          "filename": "src/bytes/buffer.go",
+          "offset": 8303,
+          "line": 229,
+          "column": 17
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readFromUntil",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 28219,
+          "line": 837,
+          "column": 31
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readRecordOrCCS",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 20407,
+          "line": 626,
+          "column": 27
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "readRecord",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 19242,
+          "line": 588,
+          "column": 26
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/tls",
+        "function": "Read",
+        "receiver": "*Conn",
+        "position": {
+          "filename": "src/crypto/tls/conn.go",
+          "offset": 44056,
+          "line": 1393,
+          "column": 25
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadAtLeast",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12184,
+          "line": 335,
+          "column": 19
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "io",
+        "function": "ReadFull",
+        "position": {
+          "filename": "src/io/io.go",
+          "offset": 12810,
+          "line": 354,
+          "column": 20
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "crypto/rand",
+        "function": "Read",
+        "position": {
+          "filename": "src/crypto/rand/rand.go",
+          "offset": 2037,
+          "line": 54,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "hashPassword",
+        "position": {
+          "filename": "internal/auth/password.go",
+          "offset": 667,
+          "line": 33,
+          "column": 24
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/internal/auth",
+        "function": "NewService",
+        "position": {
+          "filename": "internal/auth/service.go",
+          "offset": 2092,
+          "line": 72,
+          "column": 28
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "run",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 3122,
+          "line": 120,
+          "column": 37
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "main",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 2535,
+          "line": 96,
+          "column": 15
+        }
+      }
+    ]
+  }
+}
+{
+  "finding": {
+    "osv": "GO-2026-6859",
+    "fixed_version": "v1.26.11",
+    "trace": [
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "Close",
+        "receiver": "*onceCloseListener",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 128213,
+          "line": 3955,
+          "column": 30
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "close",
+        "receiver": "*onceCloseListener",
+        "position": {
+          "filename": "src/net/http/server.go",
+          "offset": 128344,
+          "line": 3960,
+          "column": 71
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "sync",
+        "function": "doSlow",
+        "receiver": "*Once",
+        "position": {
+          "filename": "src/sync/once.go",
+          "offset": 2517,
+          "line": 78,
+          "column": 4
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "sync",
+        "function": "Do",
+        "receiver": "*Once",
+        "position": {
+          "filename": "src/sync/once.go",
+          "offset": 2390,
+          "line": 69,
+          "column": 11
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "internal/godebug",
+        "function": "IncNonDefault",
+        "receiver": "*Setting",
+        "position": {
+          "filename": "src/internal/godebug/godebug.go",
+          "offset": 4272,
+          "line": 122,
+          "column": 21
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "init#2",
+        "position": {
+          "filename": "src/net/http/servemux121.go",
+          "offset": 1017,
+          "line": 34,
+          "column": 29
+        }
+      },
+      {
+        "module": "stdlib",
+        "version": "v1.26.9",
+        "package": "net/http",
+        "function": "init",
+        "position": {
+          "filename": "src/net/http/client.go",
+          "offset": 303,
+          "line": 10,
+          "column": 1
+        }
+      },
+      {
+        "module": "github.com/tupitsin88/KozyrniyTUZ",
+        "package": "github.com/tupitsin88/KozyrniyTUZ/cmd/server",
+        "function": "init",
+        "position": {
+          "filename": "cmd/server/main.go",
+          "offset": 92,
+          "line": 10,
+          "column": 2
+        }
+      }
+    ]
+  }
+}

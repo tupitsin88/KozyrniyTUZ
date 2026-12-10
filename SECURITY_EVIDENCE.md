@@ -23,7 +23,7 @@
 | Сборка, тесты и стенд | [Локальная проверка M3](reports/security/m3-verification/README.md), [CI проекта](.github/workflows/ci.yml) и [команды воспроизведения](PROJECT.md#10-локальный-запуск). Для Docker нужен результат на SHA кандидата. |
 | SAST и поиск секретов | [Сохранённый разбор S09](SECURITY_ANALYSIS.md), [решения по сигналам](security-reviewed.json) и [повторный прогон M3](reports/security/m3-verification/README.md). |
 | Образ приложения и CycloneDX SBOM | [Исходный результат M1](reports/security/s11-image/findings.md) с SHA, image ID, CI-артефактом и разбором. На кандидате требуется сверить состав и повторить проверку после изменения сборки. |
-| SCA для Go и npm, DAST, общий реестр | В текущем снимке первичные результаты SCA и DAST отсутствуют. Результаты и выводы войдут в существующий [реестр](SECURITY_ANALYSIS.md) и в этот индекс. |
+| SCA для Go и npm, DAST, общий реестр | Результаты проверок зависимостей и динамических проходов M4 собраны в [реестре](SECURITY_ANALYSIS.md#проверка-зависимостей-s11). Для финальной сдачи нужны результаты на общем SHA кандидата. |
 
 ## Свидетельство S06–S07: решение по заявке клуба
 
@@ -129,6 +129,21 @@ ok github.com/tupitsin88/KozyrniyTUZ/internal/auth
 go test -count=1 ./...  — все пакеты прошли, интеграционные тесты не пропущены
 go vet ./...            — exit code 0, диагностик нет
 ```
+
+### Повторная проверка на b9c9828
+
+Тест из [PR № 13](https://github.com/tupitsin88/KozyrniyTUZ/pull/13) повторно прошёл в [CI № 33, попытка 1](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/47663129575) на `main`, commit `b9c98284e5da7b1c2df1676d7e42d9de5425593a`. В каждом задании прошли 95 тестов и подтестов без пропусков. Ниже сохранены события `observed:` и `pass` из `go test -json` для `TestPostgresApplicationAndMembershipLifecycle` и его подтестов.
+
+| Среда | Журнал T-05 | Полный артефакт CI |
+| --- | --- | --- |
+| PostgreSQL 15 | [События теста](reports/security/applications/pg15.jsonl) | [verification-pg15-1](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/47663129575/artifacts/15993865039) |
+| PostgreSQL 18 | [События теста](reports/security/applications/pg18.jsonl) | [verification-pg18-1](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/47663129575/artifacts/15993172852) |
+
+Чужой администратор получил 404 без текста заявки. В БД остались `pending`, пустые `administrator_id` и `decided_at`, членств 0. Свой администратор получил 200, статус `approved`, заполненные данные решения и одно членство. Повторное противоположное решение получило 409 и сохранило первое решение. При сбое вставки членства ответ был 500, заявка осталась `pending` без членства. В конкурентной проверке на обеих версиях один запрос получил 200, другой 409. На PostgreSQL 15 сохранился `rejected` без членства, на PostgreSQL 18 — `approved` с одним членством.
+
+После обновления зависимостей та же проверка выполнена локально на рабочем дереве поверх `b9c9828` с Go 1.26.11. В двух обычных прогонах конкурентное одобрение получило 200, противоположное решение — 409; в БД одно членство. На PostgreSQL 15.20 и 18.7 обычные прогоны и прогоны с `-race` прошли без пропусков. [PostgreSQL 15](reports/security/s11-sca/after/t05-pg15.jsonl) · [PostgreSQL 18](reports/security/s11-sca/after/t05-pg18.jsonl) · [Сводка проверки](reports/security/s11-sca/after/validation.json).
+
+В артефакте сдаваемого SHA результат проверяется по имени этого теста в `go-tests.jsonl`, а сам SHA — в `run-info.txt`.
 
 ### Вывод и границы
 
