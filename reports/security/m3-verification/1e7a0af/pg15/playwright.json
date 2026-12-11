@@ -1,0 +1,360 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/node_modules/.bin/playwright",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/playwright.config.mjs",
+    "rootDir": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/tupitsin88/KozyrniyTUZ/commit/1e7a0af1e14998afa36704403dcb3de932c83498",
+        "commitHash": "1e7a0af1e14998afa36704403dcb3de932c83498",
+        "buildHref": "https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342"
+      },
+      "gitCommit": {
+        "shortHash": "1e7a0af",
+        "hash": "1e7a0af1e14998afa36704403dcb3de932c83498",
+        "subject": "Merge pull request #21 from tupitsin88/feature/m4-dast",
+        "body": "Merge pull request #21 from tupitsin88/feature/m4-dast\n\nM4: проверка архива и прав доступа на Compose-стенде",
+        "author": {
+          "name": "milvus151",
+          "email": "artemmihajlov104@gmail.com",
+          "time": 1796928291000
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "time": 1796928291000
+        },
+        "branch": "main"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/tupitsin88/KozyrniyTUZ/commit/1e7a0af1e14998afa36704403dcb3de932c83498",
+            "commitHash": "1e7a0af1e14998afa36704403dcb3de932c83498",
+            "buildHref": "https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342"
+          },
+          "gitCommit": {
+            "shortHash": "1e7a0af",
+            "hash": "1e7a0af1e14998afa36704403dcb3de932c83498",
+            "subject": "Merge pull request #21 from tupitsin88/feature/m4-dast",
+            "body": "Merge pull request #21 from tupitsin88/feature/m4-dast\n\nM4: проверка архива и прав доступа на Compose-стенде",
+            "author": {
+              "name": "milvus151",
+              "email": "artemmihajlov104@gmail.com",
+              "time": 1796928291000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1796928291000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/tupitsin88/KozyrniyTUZ/commit/1e7a0af1e14998afa36704403dcb3de932c83498",
+            "commitHash": "1e7a0af1e14998afa36704403dcb3de932c83498",
+            "buildHref": "https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342"
+          },
+          "gitCommit": {
+            "shortHash": "1e7a0af",
+            "hash": "1e7a0af1e14998afa36704403dcb3de932c83498",
+            "subject": "Merge pull request #21 from tupitsin88/feature/m4-dast",
+            "body": "Merge pull request #21 from tupitsin88/feature/m4-dast\n\nM4: проверка архива и прав доступа на Compose-стенде",
+            "author": {
+              "name": "milvus151",
+              "email": "artemmihajlov104@gmail.com",
+              "time": 1796928291000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1796928291000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/e2e",
+        "snapshotDir": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8080",
+          "browserName": "chromium",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.0",
+    "workers": 2,
+    "webServer": {
+      "command": "go run ./cmd/server",
+      "url": "http://127.0.0.1:8080/healthz",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "GITHUB_STATE": "/home/runner/work/_temp/_runner_file_commands/save_state_23ad4ee2-7779-4cb4-8d08-17a8e8ca60b9",
+        "DOTNET_NOLOGO": "1",
+        "USER": "runner",
+        "npm_config_user_agent": "npm/11.19.1 node/v24.22.3 linux x64 workspaces/false ci/github-actions/dotcom-hosted",
+        "CI": "true",
+        "USE_BAZEL_FALLBACK_VERSION": "silent:",
+        "RUNNER_ENVIRONMENT": "github-hosted",
+        "GITHUB_ENV": "/home/runner/work/_temp/_runner_file_commands/set_env_23ad4ee2-7779-4cb4-8d08-17a8e8ca60b9",
+        "PIPX_HOME": "/opt/pipx",
+        "npm_node_execpath": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "SHLVL": "1",
+        "HCA_CLOUD_PROVIDER": "azure",
+        "npm_config_noproxy": "",
+        "HOME": "/home/runner",
+        "RUNNER_TEMP": "/home/runner/work/_temp",
+        "GITHUB_EVENT_PATH": "/home/runner/work/_temp/_github_workflow/event.json",
+        "npm_package_json": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/package.json",
+        "JAVA_HOME_11_X64": "/usr/lib/jvm/temurin-11-jdk-amd64",
+        "PIPX_BIN_DIR": "/opt/pipx_bin",
+        "GITHUB_REPOSITORY_OWNER": "tupitsin88",
+        "GRADLE_HOME": "/usr/share/gradle-9.9.3",
+        "ANDROID_NDK_LATEST_HOME": "/usr/local/lib/android/sdk/ndk/30.0.16248370",
+        "JAVA_HOME_21_X64": "/usr/lib/jvm/temurin-21-jdk-amd64",
+        "GOTOOLCHAIN": "local",
+        "GITHUB_RETENTION_DAYS": "90",
+        "GITHUB_REPOSITORY_OWNER_ID": "181279112",
+        "POWERSHELL_DISTRIBUTION_CHANNEL": "GitHub-Actions-Linux",
+        "AZURE_EXTENSION_DIR": "/opt/az/azcliextensions",
+        "GITHUB_HEAD_REF": "",
+        "npm_config_userconfig": "/home/runner/.npmrc",
+        "npm_config_local_prefix": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ",
+        "SYSTEMD_EXEC_PID": "1832",
+        "ACTIONS_ORCHESTRATION_ID": "d64b6e70-389c-891a-ae32-373f1a15c825.verify._15",
+        "PLAYWRIGHT_JSON_OUTPUT_FILE": "Evidence/playwright.json",
+        "GITHUB_GRAPHQL_URL": "https://api.github.com/graphql",
+        "COLOR": "0",
+        "JAVA_HOME_25_X64": "/usr/lib/jvm/temurin-25-jdk-amd64",
+        "NVM_DIR": "/home/runner/.nvm",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+        "JAVA_HOME_17_X64": "/usr/lib/jvm/temurin-17-jdk-amd64",
+        "ImageVersion": "20261129.15.1",
+        "LOGNAME": "runner",
+        "RUNNER_OS": "Linux",
+        "GITHUB_API_URL": "https://api.github.com",
+        "GITHUB_ARTIFACTS": "/home/runner/work/_temp/_runner_file_commands/artifacts_23ad4ee2-7779-4cb4-8d08-17a8e8ca60b9",
+        "SWIFT_PATH": "/usr/share/swift/usr/bin",
+        "CHROMEWEBDRIVER": "/usr/local/share/chromedriver-linux64",
+        "JOURNAL_STREAM": "10:14320",
+        "GITHUB_WORKFLOW": "CI",
+        "_": "/opt/hostedtoolcache/node/24.22.3/x64/bin/npm",
+        "npm_config_prefix": "/opt/hostedtoolcache/node/24.22.3/x64",
+        "npm_config_npm_version": "11.19.1",
+        "MEMORY_PRESSURE_WATCH": "/sys/fs/cgroup/system.slice/hosted-compute-agent.service/memory.pressure",
+        "ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE": "/opt/actionarchivecache",
+        "GOROOT_1_25_X64": "/opt/hostedtoolcache/go/1.25.14/x64",
+        "GITHUB_RUN_ID": "48619854342",
+        "npm_config_cache": "/home/runner/.npm",
+        "GITHUB_REF_TYPE": "branch",
+        "BOOTSTRAP_HASKELL_NONINTERACTIVE": "1",
+        "GITHUB_WORKFLOW_SHA": "1e7a0af1e14998afa36704403dcb3de932c83498",
+        "GOROOT_1_26_X64": "/opt/hostedtoolcache/go/1.26.11/x64",
+        "GITHUB_BASE_REF": "",
+        "ImageOS": "ubuntu26",
+        "GITHUB_WORKFLOW_REF": "tupitsin88/KozyrniyTUZ/.github/workflows/ci.yml@refs/heads/main",
+        "GOROOT_1_27_X64": "/opt/hostedtoolcache/go/1.27.4/x64",
+        "GITHUB_ACTION_REPOSITORY": "",
+        "ENABLE_RUNNER_TRACING": "true",
+        "npm_config_node_gyp": "/opt/hostedtoolcache/node/24.22.3/x64/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js",
+        "PATH": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ/node_modules/.bin:/home/runner/work/KozyrniyTUZ/node_modules/.bin:/home/runner/work/node_modules/.bin:/home/runner/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/opt/hostedtoolcache/node/24.22.3/x64/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/opt/hostedtoolcache/node/24.22.3/x64/bin:/home/runner/go/bin:/opt/hostedtoolcache/go/1.26.11/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+        "ANT_HOME": "/usr/share/ant",
+        "DOTNET_MULTILEVEL_LOOKUP": "0",
+        "RUNNER_TRACKING_ID": "github_eff00ada-f7cf-41d3-a715-17ab5a89e9dc",
+        "INVOCATION_ID": "948d1381638c4871a9e16076bbb08f21",
+        "RUNNER_TOOL_CACHE": "/opt/hostedtoolcache",
+        "NODE": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "npm_package_name": "club-membership-web",
+        "GITHUB_ACTION": "__run_7",
+        "GITHUB_RUN_NUMBER": "50",
+        "GITHUB_TRIGGERING_ACTOR": "milvus151",
+        "RUNNER_ARCH": "X64",
+        "XDG_RUNTIME_DIR": "/run/user/1001",
+        "AGENT_TOOLSDIRECTORY": "/opt/hostedtoolcache",
+        "LANG": "C.UTF-8",
+        "VCPKG_INSTALLATION_ROOT": "/usr/local/share/vcpkg",
+        "RUNNER_NAME": "GitHub Actions 1000000478",
+        "XDG_CONFIG_HOME": "/home/runner/.config",
+        "GITHUB_REF_NAME": "main",
+        "GITHUB_REPOSITORY": "tupitsin88/KozyrniyTUZ",
+        "npm_lifecycle_script": "playwright test",
+        "ANDROID_NDK_ROOT": "/usr/local/lib/android/sdk/ndk/27.3.13750724",
+        "GITHUB_ACTION_REF": "",
+        "DEBIAN_FRONTEND": "noninteractive",
+        "SHELL": "/bin/bash",
+        "GITHUB_REPOSITORY_ID": "1360306608",
+        "GITHUB_ACTIONS": "true",
+        "npm_lifecycle_event": "test:e2e",
+        "GITHUB_REF_PROTECTED": "false",
+        "E2E_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/club_membership_test?sslmode=disable",
+        "GITHUB_WORKSPACE": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ",
+        "ACCEPT_EULA": "Y",
+        "GITHUB_JOB": "verify",
+        "GITHUB_SHA": "1e7a0af1e14998afa36704403dcb3de932c83498",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED": "1",
+        "GITHUB_REF": "refs/heads/main",
+        "GITHUB_ACTOR": "milvus151",
+        "ANDROID_SDK_ROOT": "/usr/local/lib/android/sdk",
+        "npm_config_globalconfig": "/opt/hostedtoolcache/node/24.22.3/x64/etc/npmrc",
+        "npm_config_init_module": "/home/runner/.npm-init.js",
+        "GITHUB_PATH": "/home/runner/work/_temp/_runner_file_commands/add_path_23ad4ee2-7779-4cb4-8d08-17a8e8ca60b9",
+        "JAVA_HOME": "/usr/lib/jvm/temurin-25-jdk-amd64",
+        "PWD": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ",
+        "GITHUB_ACTOR_ID": "181153381",
+        "RUNNER_WORKSPACE": "/home/runner/work/KozyrniyTUZ",
+        "npm_execpath": "/opt/hostedtoolcache/node/24.22.3/x64/lib/node_modules/npm/bin/npm-cli.js",
+        "HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS": "3650",
+        "GITHUB_EVENT_NAME": "push",
+        "HOMEBREW_NO_AUTO_UPDATE": "1",
+        "ANDROID_HOME": "/usr/local/lib/android/sdk",
+        "GITHUB_SERVER_URL": "https://github.com",
+        "GECKOWEBDRIVER": "/usr/local/share/gecko_driver",
+        "GHCUP_INSTALL_BASE_PREFIX": "/usr/local",
+        "GITHUB_OUTPUT": "/home/runner/work/_temp/_runner_file_commands/set_output_23ad4ee2-7779-4cb4-8d08-17a8e8ca60b9",
+        "npm_config_global_prefix": "/opt/hostedtoolcache/node/24.22.3/x64",
+        "EDGEWEBDRIVER": "/usr/local/share/edge_driver",
+        "npm_config_allow_scripts": "",
+        "npm_command": "run",
+        "ANDROID_NDK": "/usr/local/lib/android/sdk/ndk/27.3.13750724",
+        "GITHUB_ARTIFACTS_LIST": "/home/runner/work/_temp/_runner_file_commands/artifacts_list_23ad4ee2-7779-4cb4-8d08-17a8e8ca60b9",
+        "SGX_AESM_ADDR": "1",
+        "PSModulePath": "/root/.local/share/powershell/Modules:/usr/local/share/powershell/Modules:/opt/microsoft/powershell/7/Modules:/usr/share/az_15.6.1",
+        "CHROME_BIN": "/usr/bin/google-chrome",
+        "SELENIUM_JAR_PATH": "/usr/share/java/selenium-server.jar",
+        "MEMORY_PRESSURE_WRITE": "c29tZSAyMDAwMDAgMjAwMDAwMAA=",
+        "ANDROID_NDK_HOME": "/usr/local/lib/android/sdk/ndk/27.3.13750724",
+        "GITHUB_STEP_SUMMARY": "/home/runner/work/_temp/_runner_file_commands/step_summary_23ad4ee2-7779-4cb4-8d08-17a8e8ca60b9",
+        "INIT_CWD": "/home/runner/work/KozyrniyTUZ/KozyrniyTUZ",
+        "EDITOR": "vi",
+        "BROWSERSLIST_IGNORE_OLD_DATA": "true",
+        "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/club_membership_test?sslmode=disable",
+        "LISTEN_HOST": "127.0.0.1",
+        "PORT": "8080",
+        "TRUSTED_ORIGIN": "http://127.0.0.1:8080",
+        "BOOTSTRAP_SUPERUSER_LOGIN": "e2e-root",
+        "BOOTSTRAP_SUPERUSER_PASSWORD": "e2e-bootstrap-password-long-enough"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "club-flow.spec.mjs",
+      "file": "club-flow.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "registration, club request, materials, pagination and safe text rendering",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1840,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T18:46:45.337Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3ea6f3f8ae0ccb5914d0-34c46bd9cf6476c9f58b",
+          "file": "club-flow.spec.mjs",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T18:46:44.047Z",
+    "duration": 3666.243,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

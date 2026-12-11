@@ -2,7 +2,26 @@
 
 ## Индекс свидетельств EK3
 
-Последний снимок с проверками M3 — `1eed6dab4053ec3aa3e41d326aafb984d3f93513`. Зафиксированные ниже тесты выполнены локально на Windows (Go 1.27.3, PostgreSQL 18.1, отдельная БД). Проверки образа, зависимостей и доступа после архива выполнены на кандидате `1e7a0af1e14998afa36704403dcb3de932c83498`. [Локальный прогон Go](reports/security/m3-verification/go-tests.jsonl) · [Условия прогона](reports/security/m3-verification/README.md) · [Решение S13](RELEASE_DECISION.md)
+Сдаваемый снимок ЭК3 — коммит, из которого открыт этот комплект. Код, зависимости, сборка, Compose и CI в нём соответствуют проверенной версии приложения [`1e7a0af1e14998afa36704403dcb3de932c83498`](https://github.com/tupitsin88/KozyrniyTUZ/commit/1e7a0af1e14998afa36704403dcb3de932c83498). Поверх неё добавлены отчёты, документация и расширен сценарий HTTP-проверки. SHA сдаваемого комплекта определяется командой `git rev-parse HEAD` после переключения на коммит комплекта. [Сверка версий и границ проверок](reports/security/m3-verification/README.md#сверка-свидетельств-кандидата-эк3) · [Решение S13](RELEASE_DECISION.md)
+
+Проверенный CI-образ `linux/amd64` — `sha256:88fe07d1e5f5afc41e518501adff746b832b03a0c416372c0a41c8ad0fd7d244`. В [запуске CI №48619854342](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342) образ поднят на изолированном Compose-стенде: `/healthz` ответил `ok`, приложение запустилось с UID 65532, миграции прошли. Именно этот ID указан в Trivy и CycloneDX SBOM. [Параметры стенда CI](reports/security/s11-image/1e7a0af/run-info.txt) · [ID образа](reports/security/s11-image/1e7a0af/image.txt)
+
+| Проверка | Результат для кандидата | Первичное свидетельство |
+| --- | --- | --- |
+| PostgreSQL 15 и 18 | В каждой ветке матрицы CI прошли 96 тестов и подтестов, включая четыре PostgreSQL-сценария. Падений и пропусков нет. | [Журнал PostgreSQL 15](reports/security/m3-verification/1e7a0af/pg15/go-tests.jsonl) · [Журнал PostgreSQL 18](reports/security/m3-verification/1e7a0af/pg18/go-tests.jsonl) |
+| Playwright | Один браузерный сценарий Chromium прошёл в ветке PostgreSQL 15. CI запускает приложение для теста из исходников кандидата. | [Отчёт Playwright](reports/security/m3-verification/1e7a0af/pg15/playwright.json) · [Задание CI](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342/job/149414840613) |
+| SAST | Gosec выдал три сигнала, ESLint один. Все четыре учтены в принятых решениях S09. | [Gosec](reports/security/m3-verification/1e7a0af/security/gosec.json) · [ESLint](reports/security/m3-verification/1e7a0af/security/eslint.json) · [Реестр S09](SECURITY_ANALYSIS.md) · [Принятые решения](security-reviewed.json) |
+| Поиск секретов | Gitleaks — 0 находок в файлах проекта в области CI и 0 в доступной истории CI-копии. Скан файлов проекта исключает папку отчётов. | [Рабочее дерево](reports/security/m3-verification/1e7a0af/security/gitleaks-tree.json) · [История](reports/security/m3-verification/1e7a0af/security/gitleaks-history.json) · [Параметры прогона](reports/security/m3-verification/1e7a0af/security/run-info.json) |
+| SCA Go и npm | В отчёте govulncheck остался GO-2026-5932 на уровне модуля. npm audit — 0 находок. Расхождение по шести новым сигналам Go разобрано с учётом даты базы и области каждого сканера. | [События находок govulncheck](reports/security/s11-sca/1e7a0af/go-findings.json) · [npm audit](reports/security/s11-sca/1e7a0af/npm-audit.json) · [Полный SCA из CI](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342/artifacts/16438459046) · [Триаж Go](SECURITY_ANALYSIS.md#go-в-образе-кандидата) |
+| Trivy и CycloneDX SBOM | Оба файла относятся к указанному выше CI-образу. Разбор M1 группирует 28 записей Alpine по 14 CVE. | [Trivy](reports/security/s11-image/1e7a0af/image-scan.json) · [SBOM](reports/security/s11-image/1e7a0af/sbom.cdx.json) · [Разбор M1 и сравнение образов](reports/security/s11-image/findings.md) |
+| HTTP и роли, G-03 | M4 на `84e3552` подтвердил публичные ответы и фактическую операцию под ролью администратора клуба A. Между этой сборкой и `1e7a0af` менялись только документы и журналы. Оба прохода повторены на двух локальных сборках `1e7a0af`. В каждом журнале указан ID своего образа. | [Настройки и выводы M4](reports/security/m4-verification/README.md#повтор-на-общей-сборке) · [Журнал M4](reports/security/m4-verification/http-ek3.json) · [Журнал M1](reports/security/m1-verification/http-ek3.json) · [Независимый прогон для комплекта М3](reports/security/m3-verification/1e7a0af/http-local.json) |
+| Чтение в двух клубах после архива, G-01 | В двух прогонах на локальных сборках `1e7a0af` у одной сессии A и B вернули `200/200` до архива и `404/200` после. | [Журнал M1](reports/security/m1-verification/http-ek3.json) · [Независимый прогон для комплекта М3](reports/security/m3-verification/1e7a0af/http-local.json) · [Что исключает контроль B](RELEASE_DECISION.md#дополнительная-проверка-доступа-после-архива-52) |
+
+Первичные результаты в таблице сохранены в Git. Исходные ZIP GitHub Actions и параметры сверки перечислены в [записи валидации](reports/security/m3-verification/README.md#сверка-свидетельств-кандидата-эк3).
+
+### Связь проверок с угрозами и требованиями
+
+Таблица ниже описывает наблюдения локального прогона M3 на `1eed6dab4053ec3aa3e41d326aafb984d3f93513`. Те же тестовые сценарии входят в интеграционный прогон кандидата в CI. Результаты сканеров для кандидата приведены в индексе выше. [Условия и журналы прогона M3](reports/security/m3-verification/README.md)
 
 Связи исходных требований и проектных решений зафиксированы в [модели угроз](THREAT_MODEL.md), [требованиях](SECURITY_REQUIREMENTS.md) и [обзоре решений](SECURITY_DESIGN.md). Во всех строках журнала ниже названия позволяют найти соответствующий результат теста.
 
@@ -18,12 +37,7 @@
 
 Стенд проверки пароля исполняет настоящие HTTP-запросы к обработчику на loopback. Проверяются ответы с заголовками, записанный verifier и вывод двух логгеров Go. Область проверки ограничена журналами процесса с тестовой конфигурацией. Логи внешнего прокси, PostgreSQL и иной инфраструктуры в эту проверку не входили. Проверка права архивирования выполнена с действительными тестовыми сессиями и фактическим состоянием PostgreSQL после каждого отказа.
 
-| Проверка комплекта | Где результат |
-| --- | --- |
-| Сборка, тесты и стенд | Стенд и тесты на PostgreSQL 15 и 18 прошли на SHA кандидата. [Запуск CI](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342) · [Локальная проверка M3](reports/security/m3-verification/README.md) · [Команды воспроизведения](PROJECT.md#10-локальный-запуск) |
-| SAST и поиск секретов | [Сохранённый разбор S09](SECURITY_ANALYSIS.md), [решения по сигналам](security-reviewed.json) и [повторный прогон M3](reports/security/m3-verification/README.md). |
-| Образ приложения и CycloneDX SBOM | В отчёте M1 указаны SHA и ID для обеих сборок. [Сравнение образов](reports/security/s11-image/findings.md) · [Trivy кандидата](reports/security/s11-image/1e7a0af/image-scan.json) · [SBOM того же образа](reports/security/s11-image/1e7a0af/sbom.cdx.json). |
-| SCA для Go и npm, DAST, общий реестр | Результаты проверки зависимостей собраны в [реестре](SECURITY_ANALYSIS.md#проверка-зависимостей-s11). [SCA кандидата](reports/security/s11-sca/1e7a0af/run-info.txt) · [Чтение материалов A и B после архива, M1](reports/security/m1-verification/http-ek3.json). Динамические проходы M4 повторены на [общей сборке из #21](reports/security/m4-verification/README.md#повтор-на-общей-сборке). |
+Команды запуска и настройки тестовой БД приведены в [паспорте проекта](PROJECT.md#10-локальный-запуск). Порядок HTTP-проверки и состав стенда описаны в [отчёте M4](reports/security/m4-verification/README.md#как-повторить-проверку).
 
 ## Свидетельство S06–S07: решение по заявке клуба
 
