@@ -1,0 +1,115 @@
+{
+  "checked_commit": "1e7a0af1e14998afa36704403dcb3de932c83498",
+  "image_id": "sha256:88fe07d1e5f5afc41e518501adff746b832b03a0c416372c0a41c8ad0fd7d244",
+  "target": "app/club-membership",
+  "stdlib": "go1.26.11",
+  "ci": {
+    "image_artifact": "https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342/artifacts/16440796630",
+    "sca_artifact": "https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342/artifacts/16438459046",
+    "image_scan_sha256": "1026af345a24ec0d9cce271041138f4d2f35216a0b139db5d270fdf3fc2a3100",
+    "sca_go_vuln_sha256": "a7d0b89452e92470eee3d116f23773329f6c18a0242f3c6cc0ed9d69def7e9ce",
+    "trivy_version": "0.77.0",
+    "trivy_db_updated_at": "2026-12-10T13:11:34.736251804Z",
+    "govulncheck_db_last_modified": "2026-12-04T21:12:45Z",
+    "govulncheck_finding_ids": [
+      "GO-2026-5932"
+    ],
+    "alpine_records": 28,
+    "alpine_cves": 14
+  },
+  "targeted_source_check": {
+    "scanned_at": "2026-12-11T00:07:29.057099+03:00",
+    "go_version": "go version go1.26.11 windows/amd64",
+    "scanner_version": "v1.10.0",
+    "target": {
+      "GOOS": "linux",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0"
+    },
+    "osv_commit": "f3c1a859b3ac2b2ffd0517bd58a7133434334e8b",
+    "osv_directory": "https://github.com/golang/vulndb/tree/f3c1a859b3ac2b2ffd0517bd58a7133434334e8b/data/osv",
+    "scope": "./cmd/server",
+    "scan_level": "symbol",
+    "exit_code": 0,
+    "findings": [
+      {
+        "trivy_id": "CVE-2026-97044",
+        "go_id": "GO-2026-7051",
+        "trivy_fixed_versions": [
+          "1.26.12",
+          "1.27.5"
+        ],
+        "source_level": "package",
+        "matched_packages": [
+          "net/http",
+          "net/http/internal/httpcommon"
+        ],
+        "osv_sha256": "f2a6c06e9a70355bf49ed5f7c355b1a3599762f9776fe2a494d39c81cfcdc376"
+      },
+      {
+        "trivy_id": "CVE-2026-97047",
+        "go_id": "GO-2026-7052",
+        "trivy_fixed_versions": [
+          "1.26.12",
+          "1.27.5"
+        ],
+        "source_level": "symbol",
+        "matched_packages": [
+          "net/http"
+        ],
+        "osv_sha256": "f825659becdc2e0b18acc9040392b33943273783fd7159a4ca17771e3ed8723b"
+      },
+      {
+        "trivy_id": "CVE-2026-97048",
+        "go_id": "GO-2026-7037",
+        "trivy_fixed_versions": [
+          "1.26.12",
+          "1.27.5"
+        ],
+        "source_level": "package",
+        "matched_packages": [
+          "mime/multipart",
+          "net/http"
+        ],
+        "osv_sha256": "71fbfbd9b185062efa3e64ca1af1c084094206fe9c65042ac9485fb719c81026"
+      },
+      {
+        "trivy_id": "CVE-2026-97049",
+        "go_id": "GO-2026-7039",
+        "trivy_fixed_versions": [
+          "1.26.12",
+          "1.27.5"
+        ],
+        "source_level": "package",
+        "matched_packages": [
+          "mime/multipart"
+        ],
+        "osv_sha256": "86763ef568547db7a89a8d7e2d28d43cd2db5c798e7c5617280e393aedc89f18"
+      },
+      {
+        "trivy_id": "CVE-2026-97050",
+        "go_id": "GO-2026-7038",
+        "trivy_fixed_versions": [
+          "1.27.5"
+        ],
+        "source_level": "module",
+        "matched_packages": [],
+        "osv_sha256": "1fa57ffaaba05991d99cfd2b5a929aa8a29e34c5dbdd6db1f1ab0fe8e18d122c"
+      },
+      {
+        "trivy_id": "CVE-2026-97053",
+        "go_id": "GO-2026-7049",
+        "trivy_fixed_versions": [
+          "1.26.12",
+          "1.27.5"
+        ],
+        "source_level": "package",
+        "matched_packages": [
+          "net/http"
+        ],
+        "osv_sha256": "d9a475bd4dab52f7727e24e64bfd2a7793dc67e340923bff29a073fefc95e45c"
+      }
+    ],
+    "output_sha256": "f500fa4767b5d9bf978b7d1ca01a3f6a7dded8f30b6635ba1ffa66d9b517b56c"
+  }
+}

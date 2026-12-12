@@ -132,12 +132,49 @@ npm.cmd run security:scan
 
 | Проверка | Источник и результат | Решение или открытый вопрос |
 | --- | --- | --- |
-| Конечный образ, M1 | [Разбор M1](reports/security/s11-image/findings.md) относится к `77069ee`. В [артефакте на `b9c9828`](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/47663129575/artifacts/15992944797) ID образа `sha256:31cc6e00a4647db7120803dec7a39d545d905989e31ce6f3792f1d11a7abf8c1`. В отчёте 28 записей Alpine и 3 записи Go, всего 17 уникальных ID. | Сигналы Go сопоставлены с решениями выше. M1 рекомендует обновить базовый образ для BusyBox, OpenSSL и zlib, повторить healthcheck и сверить отчёт Trivy по новому ID. Действия по Alpine остаются открытыми. |
+| Конечный образ, M1 | На кандидате `1e7a0af` осталось 28 записей по 14 CVE Alpine. По бинарнику отмечены 6 CVE stdlib и прежний GO-2026-5932. [Trivy](reports/security/s11-image/1e7a0af/image-scan.json) · [CycloneDX](reports/security/s11-image/1e7a0af/sbom.cdx.json) | 3 CVE High дают 7 строк из-за повторов BusyBox и OpenSSL. На изолированном стенде не запущены BusyBox httpd и QUIC. Для остальных CVE указаны условия применимости, исправленные версии и основания пересмотра в [реестре Alpine по CVE](reports/security/s11-image/findings.md#alpine-3238). |
 | DAST, публичный проход M4 | Главная страница, healthcheck и список клубов вернули 200. Запрос списка заявок без сессии получил 401. На главной проверены CSP, `nosniff` и `no-referrer`. [HTTP-журнал, `public_responses`](https://github.com/tupitsin88/KozyrniyTUZ/blob/17ad97f8ac9880040dff9a42397e6bc680f724b9/reports/security/m4-verification/http.json) | Подтверждено для четырёх запросов к локальному HTTP-стенду. |
 | DAST, проход с сессиями M4 | В сценарии из 33 запросов пользователь с полномочием Administrator клуба A добавил участника в A (204), следующий запрос списка подтвердил членство. Администратор клуба B при попытке добавить участника в A получил 403, список остался прежним (T-06). [HTTP-журнал](https://github.com/tupitsin88/KozyrniyTUZ/blob/17ad97f8ac9880040dff9a42397e6bc680f724b9/reports/security/m4-verification/http.json) | Граница полномочий подтверждена для проверенных клубов. На проверенных GET-ответах API наблюдался `no-store`, у сессионных cookie — `HttpOnly` и `SameSite=Lax`. |
 | Архивирование, T-04 | Участник прочитал материал своего клуба (200). После архивирования тот же запрос получил 404. Интеграционный тест подтвердил сохранение записи о членстве в БД. [Отчёт M4](https://github.com/tupitsin88/KozyrniyTUZ/blob/17ad97f8ac9880040dff9a42397e6bc680f724b9/reports/security/m4-verification/README.md) · [Результаты тестов](https://github.com/tupitsin88/KozyrniyTUZ/blob/17ad97f8ac9880040dff9a42397e6bc680f724b9/reports/security/m4-verification/checks.json) | Подтверждено прекращение доступа к материалу через API при сохранённом членстве. |
 
 10 декабря M4 выполнил пассивную проверку на Compose-стенде с PostgreSQL 18.6. SHA приложения — `d56af3275cb6af1847bdd0779c9c0c28fdba7028`, ID образа — `sha256:e34815ec4513a8031f964a49e723c8f446a2cd9d7a30ba980fec009389cbbcce`. Стенд использовал HTTP на loopback. HTTPS, HSTS и внешний прокси остались за рамками прогона. После слияния #18 и #20 M4 повторил оба прохода на общей сборке `84e3552` из #21. SHA и ID образа записаны в [журнале общего прогона](reports/security/m4-verification/http-ek3.json). [Конфигурация и записи M4 для реестра](https://github.com/tupitsin88/KozyrniyTUZ/blob/17ad97f8ac9880040dff9a42397e6bc680f724b9/reports/security/m4-verification/README.md#записи-для-реестра-m2).
+
+### Go в образе кандидата
+
+10 декабря на `1e7a0af1e14998afa36704403dcb3de932c83498` Trivy 0.77.0 обнаружил шесть новых совпадений по версии стандартной библиотеки Go 1.26.11. Все шесть имеют уровень Unknown. База Trivy обновлена 10 декабря в 13:11 UTC. Для пяти CVE скан указывает исправления в 1.26.12 и 1.27.5, для CVE-2026-97050 — в 1.27.5. [Trivy](reports/security/s11-image/1e7a0af/image-scan.json) · [Сборка образа](Dockerfile)
+
+Govulncheck 1.10.0 проверил вызовы в `./cmd/server` для `linux/amd64` с `CGO_ENABLED=0`. Его база от 4 декабря 21:12 UTC ещё не содержала шести новых записей. В отчёте остался один сигнал по версии модуля, GO-2026-5932. npm audit проверил lock-файл вместе с dev-зависимостями и вернул 0 находок. [Результаты govulncheck](reports/security/s11-sca/1e7a0af/go-findings.json) · [Параметры SCA](reports/security/s11-sca/1e7a0af/run-info.txt) · [npm audit](reports/security/s11-sca/1e7a0af/npm-audit.json) · [Полный отчёт CI](https://github.com/tupitsin88/KozyrniyTUZ/actions/runs/48619854342/artifacts/16438459046)
+
+При отдельной проверке govulncheck использовались те же исходники и параметры сборки, что и в CI. В локальную базу вошли шесть записей OSV, соответствующих новым сигналам Trivy. Для CVE-2026-97047 обнаружен статический путь вызова (`symbol`) в коде HTTP/2. Штатный Compose-стенд обслуживает запросы по HTTP/1.1. Для CVE-2026-97044, CVE-2026-97048, CVE-2026-97049 и CVE-2026-97053 сканер подтвердил импорт пакета (`package`). Для CVE-2026-97050 совпала только версия модуля (`module`). [Результаты по шести CVE и версия базы](reports/security/s11-sca/1e7a0af/go-review.json)
+
+| Компонент и сигнал | Применимость | Решение и повторная проверка |
+| --- | --- | --- |
+| net/http, IDNA, CVE-2026-97044 / [GO-2026-7051](https://github.com/golang/vulndb/blob/f3c1a859b3ac2b2ffd0517bd58a7133434334e8b/data/reports/GO-2026-7051.yaml) | API не отправляет HTTP-запросы на имена хостов, полученные от пользователя. Хост БД задан в конфигурации. Healthcheck обращается к IP через wget. | После обновления Go повторить скан. Пересмотреть при добавлении исходящих HTTP-запросов. |
+| net/http, HTTP/2, CVE-2026-97047 / [GO-2026-7052](https://github.com/golang/vulndb/blob/f3c1a859b3ac2b2ffd0517bd58a7133434334e8b/data/reports/GO-2026-7052.yaml) | Сервис работает по HTTP без TLS. Обработчики не используют ReverseProxy и не передают завершающие заголовки от другого сервера. | Обновить Go. При включении HTTP/2 или ReverseProxy проверить обработку завершающих заголовков. |
+| net/http, MIME, CVE-2026-97048 / [GO-2026-7037](https://github.com/golang/vulndb/blob/f3c1a859b3ac2b2ffd0517bd58a7133434334e8b/data/reports/GO-2026-7037.yaml) | В карточке указаны формы, multipart и ReverseProxy. В приложении эти пути отсутствуют. Обработчик `requireJSON` сам разбирает входной Content-Type через `mime.ParseMediaType`. Для заголовков задан лимит 16 КиБ. | Обновить Go. До внешнего выпуска отдельно оценить потребление ресурсов обработчиком в пределах лимита. |
+| mime/multipart, CVE-2026-97049 / [GO-2026-7039](https://github.com/golang/vulndb/blob/f3c1a859b3ac2b2ffd0517bd58a7133434334e8b/data/reports/GO-2026-7039.yaml) | Сигнал относится к удержанию заголовка Content-Disposition в памяти. API принимает JSON. В обработчиках нет разбора multipart-форм и загрузки файлов. | Повторить скан после обновления Go. Пересмотреть при добавлении загрузки файлов. |
+| encoding/json, CVE-2026-97050 / [GO-2026-7038](https://github.com/golang/vulndb/blob/f3c1a859b3ac2b2ffd0517bd58a7133434334e8b/data/reports/GO-2026-7038.yaml) | Для `encoding/json` затронуты версии с 1.27, для `encoding/json/v2` — с 1.25. Сборка на Go 1.26.11 использует обычный декодер. В локальном бинарнике есть `encoding/json.(*decodeState)`, символы v2 отсутствуют. Лимит тела запроса — 16 или 128 КиБ в зависимости от операции. | Для этой сборки затронутый декодер не выявлен. При смене Go или включении jsonv2 проверить состав бинарника и повторить govulncheck. При переходе на ветку 1.27 использовать 1.27.5 или новее. |
+| net/http, HTTPS-прокси, CVE-2026-97053 / [GO-2026-7049](https://github.com/golang/vulndb/blob/f3c1a859b3ac2b2ffd0517bd58a7133434334e8b/data/reports/GO-2026-7049.yaml) | Сигнал относится к повторному использованию клиентского соединения через HTTPS-прокси. Сервер не выполняет таких запросов. | Обновить Go. Пересмотреть при добавлении внешнего HTTP-клиента или прокси. |
+
+После обновления исчезли CVE-2026-97054 (HTTP/1) и CVE-2026-111943 (x509). M1 передал M3 ссылки на оба скана. При следующей сборке M1 сверяет ID образа в Trivy и SBOM. [Исходный скан](reports/security/s11-image/b9c9828/image-scan.json) · [Повторный скан](reports/security/s11-image/1e7a0af/image-scan.json) · [Разбор HTTP-запроса](internal/auth/http.go) · [Решение о выпуске](RELEASE_DECISION.md)
+
+В текущем кандидате `requireJSON` разбирает входной `Content-Type` через `mime.ParseMediaType`. Для CVE-2026-97048 govulncheck подтвердил импорт пакета. Предел заголовков 16 КиБ и тайм-аут 5 секунд заданы в сервере, но расход памяти и CPU на разбор допустимого запроса на целевом стенде пока не измерен. Учебные проверки продолжаются на локальном стенде. Для внешнего выпуска G-02 открыт. После пересборки M2 повторяет SCA на актуальной базе и сверяет оставшиеся сигналы с Trivy нового образа. Для пересмотра решения M3 также проверяет, укладывается ли обработка заголовков в согласованный бюджет ресурсов. [Конфигурация сервера](cmd/server/main.go) · [Условия пересмотра G-02](RELEASE_DECISION.md#когда-решение-изменится)
+
+### Чтение материалов после архивирования
+
+В прогоне M4 на `84e3552` участник прочитал материал клуба A до архива (200) и получил 404 после. Для клуба B проверено членство. По этим запросам оставался вопрос, может ли участник по-прежнему читать материал B. [Журнал M4](reports/security/m4-verification/http-ek3.json)
+
+M1 повторил сценарий на локальной сборке `1e7a0af` с PostgreSQL 18.6. Все четыре запроса на чтение материалов A и B выполнены в сессии участника `applicant-1`. До архива оба запроса вернули 200. После архива A чтение его материала вернуло 404, а чтение того же материала B — 200. При успешном ответе скрипт сверял клуб, ID и содержимое материала. Успех в B исключает потерю сессии и общий отказ чтения материалов обоих клубов. Для T-04 подтверждено, что доступ изменился только в A. [Сценарий](scripts/verify-m4.mjs) · [Журнал M1 с ID образа](reports/security/m1-verification/http-ek3.json)
+
+На второй локальной сборке того же SHA М3 получил ту же последовательность ответов в одной сессии. [Журнал повтора М3](reports/security/m3-verification/1e7a0af/http-local.json)
+
+### Замечания после EK1
+
+На защите M2 получил устный вопрос о количестве пользователей с особыми полномочиями. В работающем сервисе ровно один глобальный `SuperUser`. Частичный уникальный индекс допускает не более одной такой записи. При пустой базе сервер создаёт учётную запись до приёма запросов либо завершает запуск с ошибкой. [Паспорт](PROJECT.md#L68) · [Индекс](internal/database/migrations/000001_initial_schema.sql#L9-L11) · [Проверка при запуске](internal/auth/service.go#L89-L125) · [Интеграционный тест](internal/auth/service_integration_test.go#L69-L85)
+
+У каждого клуба ровно один создатель. При создании клуба он получает полномочие `Administrator`. В публичном API это единственный способ назначения администратора клуба. В БД уникальна пара «пользователь, клуб», поэтому схема допускает записи разных администраторов для одного клуба. [Требование SR-07](SECURITY_REQUIREMENTS.md#sr-07--права-создателя-клуба) · [Создание клуба](internal/auth/clubs_http.go#L211) · [Схема полномочий](internal/database/migrations/000001_initial_schema.sql#L35-L58)
+
+В паспорте описано архивирование клуба, в требованиях и журналах проверок зафиксированы ожидаемый и фактический доступ после архива. Для сверки обязательных исправлений нужен перечень замечаний преподавателя по команде. [Паспорт](PROJECT.md) · [Требования](SECURITY_REQUIREMENTS.md) · [Свидетельства](SECURITY_EVIDENCE.md) · [Порядок после EK1](https://github.com/hse-rbpo-bachelor-2026/course/blob/1bcabc4e4be3e17c983a33b5a2ea8d57350bedc2/assessment/EK1.md#10-после-ek1)
 
 ### Воспроизведение SCA
 
@@ -146,6 +183,23 @@ npm.cmd run security:scan
 ```bash
 go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
 bash scripts/scan-dependencies.sh Evidence/sca
+```
+
+Чтобы повторить отдельную проверку шести CVE на исходниках `1e7a0af`, используйте Go 1.26.11, govulncheck 1.10.0 и сохранённый список OSV. Команды для Bash из корня проекта:
+
+```bash
+(
+  set -euo pipefail
+  review=reports/security/s11-sca/1e7a0af/go-review.json
+  db=$(mktemp -d)
+  rev=$(jq -r '.targeted_source_check.osv_commit' "$review")
+  while read -r id digest; do
+    curl -fsSL "https://raw.githubusercontent.com/golang/vulndb/$rev/data/osv/$id.json" -o "$db/$id.json"
+    printf '%s  %s\n' "$digest" "$db/$id.json" | sha256sum -c -
+  done < <(jq -r '.targeted_source_check.findings[] | [.go_id,.osv_sha256] | @tsv' "$review")
+  mkdir -p Evidence/sca
+  GOOS=linux GOARCH=amd64 CGO_ENABLED=0 govulncheck -db "file://$db" -json ./cmd/server > Evidence/sca/go-six.json
+)
 ```
 
 [Задача CI `sca`](.github/workflows/ci.yml) сохраняет артефакт `sca-<attempt>` на 30 дней. `go-vuln.json` — исходный поток JSON-сообщений govulncheck, `npm-audit.json` — отчёт npm, `run-info.txt` связывает их с версией проекта. Код 1 от npm при наличии находок допускается только с проверенным отчётом. Ошибка сканера или некорректный отчёт приводят к ошибке задания. Успешный запуск подтверждает выполнение сканирования; решение по находкам фиксируется в реестре.

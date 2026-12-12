@@ -1,0 +1,4 @@
+checked_commit=b9c98284e5da7b1c2df1676d7e42d9de5425593a
+Docker Compose version v5.1.3
+app_uid=65532
+migrations_applied_with_non_superuser=true
