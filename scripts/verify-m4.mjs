@@ -138,13 +138,31 @@ check(!remainingA.some(member => member.user_id === applicantProfile.id)
   && remainingB.some(member => member.user_id === applicantProfile.id), "removal crossed club boundary");
 await request(adminA, "PUT", memberA, 204);
 
-const { data: material } = await request(adminA, "POST", `/api/clubs/${clubA.id}/materials`, 201, {
-  content: "M4 test material",
-});
-const materialPath = `/api/materials/${material.id}`;
-await request(applicant, "GET", materialPath, 200);
+async function createMaterial(admin, club, label) {
+  const content = `M4 test material ${label} ${suffix}`;
+  const { data } = await request(admin, "POST", `/api/clubs/${club.id}/materials`, 201, { content });
+  check(data.club_id === club.id && data.content === content, `unexpected material in club ${label}`);
+  return { id: data.id, clubID: club.id, label, content };
+}
+
+async function readAsApplicant(material, phase, expected) {
+  const { data, record } = await request(applicant, "GET", `/api/materials/${material.id}`, expected);
+  if (expected === 200) {
+    check(data.id === material.id && data.club_id === material.clubID && data.content === material.content,
+      `unexpected material returned for club ${material.label}`);
+  } else {
+    check(data.error === "not found" && Object.keys(data).length === 1, "material denial exposed extra data");
+  }
+  Object.assign(record, { club: material.label, phase, session: "applicant-1" });
+}
+
+const materialA = await createMaterial(adminA, clubA, "A");
+const materialB = await createMaterial(adminB, clubB, "B");
+await readAsApplicant(materialA, "before_archive", 200);
+await readAsApplicant(materialB, "before_archive", 200);
 await request(root, "DELETE", `/api/clubs/${clubA.id}`, 204);
-await request(applicant, "GET", materialPath, 404);
+await readAsApplicant(materialA, "after_archive", 404);
+await readAsApplicant(materialB, "after_archive", 200);
 await request(adminA, "GET", applicationPath, 404);
 await request(adminA, "GET", membersA, 404);
 await request(adminA, "DELETE", memberA, 409);
