@@ -1,0 +1,95 @@
+{
+  "source_commit": "1e7a0af1e14998afa36704403dcb3de932c83498",
+  "archive_write_control": {
+    "image_id": "sha256:3fb794d3648d617594f9aac36d19ecdfe0c991cf263819373f0c929c1c9f6814",
+    "matched_responses": [
+      {
+        "actor": "club A administrator",
+        "method": "DELETE",
+        "route": "/api/clubs/{id}/members/{id}",
+        "status": 409,
+        "club": "A",
+        "phase": "after_archive_A",
+        "session": "admin-a"
+      },
+      {
+        "actor": "club A administrator",
+        "method": "PUT",
+        "route": "/api/clubs/{id}/members/{id}",
+        "status": 204,
+        "club": "C",
+        "phase": "after_archive_A",
+        "session": "admin-a"
+      }
+    ],
+    "member_added_in_active_club": true
+  },
+  "go_upgrade": {
+    "image_id": "sha256:71c5efeae57a94b3445f1e107eb215e75b4c95d797f87a5715a04af012e162b4",
+    "builder": "golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
+    "binary_toolchain": "go1.26.12",
+    "health": {
+      "status": "ok",
+      "service": "club-membership"
+    },
+    "public_requests": 4,
+    "authenticated_requests": 36,
+    "matched_responses": [
+      {
+        "actor": "applicant",
+        "method": "GET",
+        "route": "/api/materials/{id}",
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "cache_control": "no-store",
+        "content_type_options": "nosniff",
+        "club": "A",
+        "phase": "before_archive",
+        "session": "applicant-1"
+      },
+      {
+        "actor": "applicant",
+        "method": "GET",
+        "route": "/api/materials/{id}",
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "cache_control": "no-store",
+        "content_type_options": "nosniff",
+        "club": "B",
+        "phase": "before_archive",
+        "session": "applicant-1"
+      },
+      {
+        "actor": "applicant",
+        "method": "GET",
+        "route": "/api/materials/{id}",
+        "status": 404,
+        "content_type": "application/json; charset=utf-8",
+        "cache_control": "no-store",
+        "content_type_options": "nosniff",
+        "club": "A",
+        "phase": "after_archive",
+        "session": "applicant-1"
+      },
+      {
+        "actor": "applicant",
+        "method": "GET",
+        "route": "/api/materials/{id}",
+        "status": 200,
+        "content_type": "application/json; charset=utf-8",
+        "cache_control": "no-store",
+        "content_type_options": "nosniff",
+        "club": "B",
+        "phase": "after_archive",
+        "session": "applicant-1"
+      }
+    ],
+    "observed": {
+      "club_administrator_role_verified": true,
+      "unrelated_actor_received_only_generic_error": true,
+      "denied_membership_change_left_roster_unchanged_for_applicant": true,
+      "member_removed_only_from_selected_club": true,
+      "saved_application_still_readable_by_owner": true
+    }
+  }
+}
